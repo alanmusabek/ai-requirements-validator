@@ -113,8 +113,12 @@ def eval_findings(rep: Report, golden: dict, mapper: LineMapper) -> dict | None:
     for d in defects:
         lines = mapper.map_many(d["lines"])
         kws = [normalize(k) for k in d.get("keywords", [])]
+        def kw_ok(fid: str, kws=kws) -> bool:
+            return not kws or any(k in texts[fid] for k in kws)
+
+        # дефект документа целиком не привязан к одному месту: для него достаточно замечания к набору по теме
         hits = [f.fid for f in findings
-                if spans[f.fid] & lines and (not kws or any(k in texts[f.fid] for k in kws))]
+                if kw_ok(f.fid) and (spans[f.fid] & lines or (d["scope"] == "set" and f.scope == "set"))]
         if hits:
             found[d["id"]] = hits
             by_sev[d["severity"]] += 1
