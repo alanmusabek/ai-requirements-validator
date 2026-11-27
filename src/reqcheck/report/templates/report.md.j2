@@ -24,7 +24,7 @@
 | Название документа | {{ p.document_name | cell }} |
 | Файл | `{{ p.document_file | cell }}` ({{ p.document_format | upper }}{% if r.document_pages %}, страниц: {{ r.document_pages }}{% endif %}{% if r.document_lines %}, строк текста: {{ r.document_lines }}{% endif %}) |
 | Контрольная сумма SHA-256 | `{{ p.document_sha256 }}` |
-| Дата и время прогона | {{ p.started_at.strftime("%d.%m.%Y %H:%M:%S %Z").strip() }} |
+| Дата и время прогона | {{ p.started_at | datetime_utc }} |
 {% if p.duration_s is not none %}
 | Длительность | {{ "%.0f" | format(p.duration_s) }} с |
 {% endif %}

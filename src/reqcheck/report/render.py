@@ -53,6 +53,13 @@ def cell(text: object) -> str:
     return s.replace("\\", "\\\\").replace("|", "\\|").replace("\r", " ").replace("\n", " ").strip()
 
 
+def datetime_utc(dt) -> str:
+    """«27.11.2026 21:20:55 (UTC+05:00)» — без локализованных названий поясов Windows."""
+    text = dt.strftime("%d.%m.%Y %H:%M:%S")
+    off = dt.strftime("%z")
+    return f"{text} (UTC{off[:3]}:{off[3:]})" if off else text
+
+
 def quote_block(text: str) -> str:
     return "\n".join(f"> {line}" if line.strip() else ">" for line in text.strip().splitlines())
 
@@ -67,6 +74,7 @@ def _env() -> Environment:
     )
     env.filters["cell"] = cell
     env.filters["quote"] = quote_block
+    env.filters["datetime_utc"] = datetime_utc
     return env
 
 
