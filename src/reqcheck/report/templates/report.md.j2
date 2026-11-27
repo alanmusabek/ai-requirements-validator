@@ -1,0 +1,263 @@
+# Отчёт о проверке требований: {{ p.document_name }}
+
+{% if r.conclusion %}
+> **Вердикт:** {{ READINESS[r.conclusion.readiness] }}.
+> Требований: **{{ r.requirements | length }}** · замечаний: **{{ r.findings | length }}** (🔴 {{ sev_counts[Severity.critical] }} · 🟠 {{ sev_counts[Severity.major] }} · 🟡 {{ sev_counts[Severity.minor] }}).
+{% endif %}
+
+*Отчёт сформирован автоматически агентом `reqcheck` в результате прогона. Все замечания привязаны к месту в документе и подтверждены дословной цитатой.*
+
+## Содержание
+
+1. [Паспорт прогона](#1-паспорт-прогона)
+2. [Как агент нарезал требования](#2-как-агент-нарезал-требования)
+3. [Проверка каждого требования](#3-проверка-каждого-требования)
+4. [Проверка всего набора требований](#4-проверка-всего-набора-требований)
+5. [Сводка](#5-сводка)
+6. [Итог](#6-итог)
+7. [Приложение. Методика проверки](#7-приложение-методика-проверки)
+
+## 1. Паспорт прогона
+
+| Параметр | Значение |
+| :--- | :--- |
+| Название документа | {{ p.document_name | cell }} |
+| Файл | `{{ p.document_file | cell }}` ({{ p.document_format | upper }}{% if r.document_pages %}, страниц: {{ r.document_pages }}{% endif %}{% if r.document_lines %}, строк текста: {{ r.document_lines }}{% endif %}) |
+| Контрольная сумма SHA-256 | `{{ p.document_sha256 }}` |
+| Дата и время прогона | {{ p.started_at.strftime("%d.%m.%Y %H:%M:%S %Z").strip() }} |
+{% if p.duration_s is not none %}
+| Длительность | {{ "%.0f" | format(p.duration_s) }} с |
+{% endif %}
+| Модель | {{ p.model | cell }} (провайдер: {{ p.provider | cell }}) |
+| Версия агента | `{{ p.agent_version | cell }}` |
+| Вызовов модели | {{ p.llm_calls }}{% if p.llm_cache_hits %} (ещё {{ p.llm_cache_hits }} ответов взято из кэша){% endif %} |
+| Токены (вход / выход) | {{ "{:,}".format(p.tokens_in).replace(",", " ") }} / {{ "{:,}".format(p.tokens_out).replace(",", " ") }} |
+{% for k, v in p.params.items() if k not in ("provider", "model") %}
+| Параметр «{{ k }}» | {{ v | cell }} |
+{% endfor %}
+
+**Как читать ссылки на место.** «Раздел › Подраздел, строка N» — путь по заголовкам документа и номер строки текста{% if p.document_format == "pdf" %}, извлечённого из PDF; дополнительно указан номер страницы PDF{% endif %}. Номера строк соответствуют тексту, который агент получил на вход.
+{% if r.notes %}
+
+**Служебные заметки прогона:**
+{% for n in r.notes %}
+- {{ n }}
+{% endfor %}
+{% endif %}
+
+## 2. Как агент нарезал требования
+
+Агент выделил **{{ r.requirements | length }}** атомарных требований. Если в документе у требования не было номера, агент присвоил свой и сохранил цитату. Составные пункты разделены на части (например, «Ф-2.1», «Ф-2.2»).
+
+| ID в отчёте | ID в документе | Тип | Краткая формулировка | Цитата из документа | Место |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+{% for q in r.requirements %}
+| **{{ q.rid }}** | {{ (q.source_id or "—") | cell }} | {{ TYPE[q.type] }} | {{ q.summary | cell }} | «{{ q.quote | cell }}»{% if not q.quote_verified %} ⚠️ *цитата не подтверждена*{% endif %} | {{ q.location.label() | cell }} |
+{% endfor %}
+
+## 3. Проверка каждого требования
+
+### 3.1. Сводная матрица
+
+✅ соответствует · ❌ нарушение · ⚠️ требует уточнения · — не применимо
+
+| Требование |{% for c in item_criteria %} {{ short[c.key] }} |{% endfor %}
+
+| :--- |{% for c in item_criteria %} :---: |{% endfor %}
+
+{% for q, row in matrix %}
+| **{{ q.rid }}**{% if q.source_id %} ({{ q.source_id | cell }}){% endif %} |{% for v in row %} {{ v }} |{% endfor %}
+
+{% endfor %}
+
+Расшифровка столбцов: {% for c in item_criteria %}{{ short[c.key] }} — {{ c.name }}{% if not loop.last %}; {% endif %}{% endfor %}.
+
+### 3.2. Требования
+
+{% for q in r.requirements %}
+#### {{ q.rid }}{% if q.source_id %} ({{ q.source_id }}){% endif %}. {{ q.summary }}
+
+{{ q.quote | quote }}
+
+*Место:* {{ q.location.label() }} · *Тип:* {{ TYPE[q.type] }}
+
+{% set fs = r.findings_for(q.rid) | sort(attribute="fid") %}
+{% set item_fs = fs | selectattr("scope", "equalto", "item") | list %}
+{% if item_fs %}
+{% for f in item_fs | sort(attribute="severity.value") %}
+- {{ SEV_ICON[f.severity] }} **{{ f.fid }} · {{ catalog.name(f.criterion) }} · {{ SEV[f.severity] }}.** {{ f.title }}
+  - *Цитата:* «{{ f.quote | cell }}»{% if f.location %} — {{ f.location.label() }}{% endif %}{% if not f.quote_verified %} ⚠️ *не подтверждена*{% endif %}
+
+  - *Почему это дефект:* {{ f.explanation | cell }}
+{% if f.recommendation %}
+  - *Как исправить:* {{ f.recommendation | cell }}
+{% endif %}
+{% if f.question %}
+  - *Вопрос автору:* {{ f.question | cell }}
+{% endif %}
+{% endfor %}
+{% else %}
+Нарушений не выявлено.
+{% endif %}
+{% set set_refs = fs | selectattr("scope", "equalto", "set") | list %}
+{% if set_refs %}
+
+*Также затронуто замечаниями к набору:* {% for f in set_refs %}{{ f.fid }}{% if not loop.last %}, {% endif %}{% endfor %} (см. раздел 4).
+{% endif %}
+{% set oks = [] %}
+{% for c in item_criteria %}{% set a = assess.get((q.rid, c.key)) %}{% if a and a.verdict == Verdict.ok %}{% set _ = oks.append(c.name) %}{% endif %}{% endfor %}
+{% if oks %}
+
+*Соответствует критериям:* {{ oks | join(", ") }}.
+{% endif %}
+
+{% endfor %}
+## 4. Проверка всего набора требований
+
+### 4.1. Свойства набора
+
+| Критерий | Источник | Вердикт | Обоснование | Замечания |
+| :--- | :--- | :--- | :--- | :--- |
+{% for c in set_criteria %}
+{% set sa = set_assess.get(c.key) %}
+| {{ c.name }} | {{ c.ref_label | cell }} | {% if sa %}{{ VERDICT_ICON[sa.verdict] }} {{ VERDICT[sa.verdict] }}{% else %}·{% endif %} | {% if sa %}{{ sa.summary | cell }}{% endif %} | {% if sa %}{{ sa.finding_ids | join(", ") }}{% endif %} |
+{% endfor %}
+
+### 4.2. Замечания к набору требований
+
+{% if set_findings %}
+{% for f in set_findings %}
+#### {{ SEV_ICON[f.severity] }} {{ f.fid }}. {{ f.title }}
+
+*Критерий:* {{ catalog.name(f.criterion) }} · *Серьёзность:* {{ SEV[f.severity] }}{% if f.requirement_ids %} · *Затронутые требования:* {{ f.requirement_ids | join(", ") }}{% endif %}
+
+
+{{ f.quote | quote }}
+
+*Место:* {% if f.location %}{{ f.location.label() }}{% else %}—{% endif %}{% if not f.quote_verified %} ⚠️ *цитата не подтверждена*{% endif %}
+
+
+{{ f.explanation }}
+{% if f.recommendation %}
+
+**Как исправить:** {{ f.recommendation }}
+{% endif %}
+{% if f.question %}
+
+**Вопрос автору:** {{ f.question }}
+{% endif %}
+
+{% endfor %}
+{% else %}
+Замечаний к набору требований не выявлено.
+
+{% endif %}
+{% if r.traceability %}
+### 4.3. Покрытие требований критериями приёмки
+
+| Требование | Покрыто критериями приёмки | Комментарий |
+| :--- | :--- | :--- |
+{% for t in r.traceability %}
+| {{ t.requirement_id }} | {% if t.covered_by %}{{ t.covered_by | join(", ") }}{% else %}❌ не покрыто{% endif %} | {{ t.note | cell }} |
+{% endfor %}
+
+{% endif %}
+{% if r.checklist %}
+### 4.{{ 4 if r.traceability else 3 }}. Чек-лист ревью из документа, заполненный агентом
+
+| Пункт чек-листа | Ответ агента | Обоснование | Замечания |
+| :--- | :--- | :--- | :--- |
+{% for c in r.checklist %}
+| {{ c.item | cell }} | **{{ c.answer | cell }}** | {{ c.rationale | cell }} | {{ c.finding_ids | join(", ") }} |
+{% endfor %}
+
+{% endif %}
+## 5. Сводка
+
+| Показатель | Значение |
+| :--- | :--- |
+| Требований выделено | {{ r.requirements | length }} |
+| Требований с нарушениями | {{ req_with_issues | length }} из {{ r.requirements | length }} |
+| Замечаний всего | {{ r.findings | length }} (к отдельным требованиям: {{ item_findings | length }}, к набору: {{ set_findings | length }}) |
+| 🔴 Критичных | {{ sev_counts[Severity.critical] }} |
+| 🟠 Существенных | {{ sev_counts[Severity.major] }} |
+| 🟡 Незначительных | {{ sev_counts[Severity.minor] }} |
+
+**Нарушения по критериям:**
+
+| Критерий | Замечаний |
+| :--- | ---: |
+{% for key, n in crit_counts %}
+| {{ catalog.name(key) }} | {{ n }} |
+{% endfor %}
+
+### Критичные дефекты
+
+{% if critical %}
+{% for f in critical %}
+{{ loop.index }}. **{{ f.fid }}. {{ f.title }}** ({{ catalog.name(f.criterion) }}{% if f.requirement_ids %}; {{ f.requirement_ids | join(", ") }}{% endif %}). {% if f.location %}*{{ f.location.label() }}.*{% endif %}
+
+{% endfor %}
+{% else %}
+Критичных дефектов не выявлено.
+{% endif %}
+
+## 6. Итог
+
+{% if r.conclusion %}
+**{{ READINESS[r.conclusion.readiness] }}.**
+
+{{ r.conclusion.rationale }}
+
+*Правило вердикта:* {{ r.conclusion.rule }}
+
+{% if r.conclusion.priorities %}
+### Что исправить в первую очередь
+
+{% for x in r.conclusion.priorities %}
+{{ loop.index }}. {{ x }}
+{% endfor %}
+
+{% endif %}
+{% if r.conclusion.questions %}
+### Вопросы к автору документа
+
+{% for x in r.conclusion.questions %}
+{{ loop.index }}. {{ x }}
+{% endfor %}
+
+{% endif %}
+{% else %}
+Итог не сформирован.
+
+{% endif %}
+## 7. Приложение. Методика проверки
+
+Агент проверяет документ статически: разбирает формулировки, не запуская программу. Конвейер:
+загрузка и разбор структуры → нарезка на атомарные требования с проверкой цитат → лексическая проверка
+расплывчатых формулировок → проверка каждого требования по критериям → проверка набора (противоречия,
+полнота, покрытие критериями приёмки, чек-лист) → независимая перепроверка каждого замечания (отсев ложных
+и дублей) → сводка и вердикт по формальному правилу. Каждая цитата программно ищется в тексте документа;
+неподтверждённые цитаты помечены ⚠️.
+
+**Критерии отдельного требования:**
+
+| Критерий | Источник | Что проверяется |
+| :--- | :--- | :--- |
+{% for c in item_criteria %}
+| {{ c.name }} | {{ c.ref_label | cell }} | {{ c.definition | cell }} |
+{% endfor %}
+
+**Критерии набора требований:**
+
+| Критерий | Источник | Что проверяется |
+| :--- | :--- | :--- |
+{% for c in set_criteria %}
+| {{ c.name }} | {{ c.ref_label | cell }} | {{ c.definition | cell }} |
+{% endfor %}
+
+**Серьёзность замечаний:**
+
+- 🔴 **Критично.** {{ catalog.severity_guidance["critical"] | trim }}
+- 🟠 **Существенно.** {{ catalog.severity_guidance["major"] | trim }}
+- 🟡 **Незначительно.** {{ catalog.severity_guidance["minor"] | trim }}

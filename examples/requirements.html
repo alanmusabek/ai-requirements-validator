@@ -1,0 +1,420 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>requirements</title><style>
+* { font-family: sans-serif; }
+body { font-size: 10pt; line-height: 1.35; }
+h1 { font-size: 18pt; } h2 { font-size: 14pt; } h3 { font-size: 12pt; } h4 { font-size: 11pt; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #888; padding: 3px; font-size: 8.5pt; vertical-align: top; }
+pre, code { font-family: sans-serif; font-size: 8.5pt; }
+</style></head><body><h1>Уведомление о расходах по карте</h1>
+<p>Комплект из двух исходных документов. Текст требований не вычитывался и не исправлялся.<br />
+Часть B — дочерняя спецификация, на которую ссылается раздел интеграции в части A.</p>
+<hr />
+<h2>Часть A. Новый функционал</h2>
+<h3>Общие сведения</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Поле</th>
+<th style="text-align:left">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Наименование задачи</strong></td>
+<td style="text-align:left">Месячный порог расходов по карте</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Продукт</strong></td>
+<td style="text-align:left">Мобильный банк, учебный кейс</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Бизнес-процесс</strong></td>
+<td style="text-align:left">Информирование держателя карты</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Business owner / Product owner / Аналитик</strong></td>
+<td style="text-align:left">Учебные роли розничного бизнеса, владельца мобильного банка и аналитика команды</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Тип работы</strong></td>
+<td style="text-align:left">Новый функционал</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Влияние на ИС</strong></td>
+<td style="text-align:left">Мобильный банк, карточный процессинг, сервис уведомлений</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Задача в JIRA</strong></td>
+<td style="text-align:left">Практикум без Jira-задачи</td>
+</tr>
+</tbody>
+</table>
+<h3>Цели</h3>
+<p>Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.</p>
+<h3>Архитектура решения</h3>
+<p>Мобильное приложение → сервис настроек. Карточный процессинг → учёт расходов → сервис push.</p>
+<h3>Дизайн процесса UI</h3>
+<p>Карты → Расходы → Уведомления. На экране видны переключатель, поле «Порог, ₸», сумма за месяц и кнопка «Сохранить». При ошибке ввода сообщение появляется под полем.</p>
+<h3>Требования к изменениям</h3>
+<h4>BPMN схема процесса</h4>
+<p>Проведение покупки → пересчёт расходов → проверка порога → при достижении отправка push → завершение.</p>
+<h4>Функциональные требования</h4>
+<ul>
+<li><strong>Ф-1.</strong> Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно. По умолчанию уведомление выключено.</li>
+<li><strong>Ф-2.</strong> Месяц определяется по дате совершения покупки в Алматы. В расходы входят проведённые покупки. Возврат уменьшает расходы месяца исходной покупки. Переводы и снятие наличных исключаются.</li>
+<li><strong>Ф-3.</strong> Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push. На карту приходится максимум один такой push за календарный месяц.</li>
+<li><strong>Ф-4.</strong> При изменении порога накопленная сумма сохраняется. Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.</li>
+</ul>
+<h3>Sequence Diagram</h3>
+<p>Процессинг → сервис расходов: проведена покупка. Сервис расходов → настройки: получить порог карты. Сервис расходов → push: передать последние четыре цифры карты и сумму при достижении порога.</p>
+<h3>Нефункциональные требования</h3>
+<p>Сервис передаёт push на отправку в течение минуты после получения события.</p>
+<h3>Требования к данным</h3>
+<p>Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.</p>
+<h3>Требования к интеграции</h3>
+<p>Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API». Повторная доставка одного события процессинга сохраняет исходный итог.</p>
+<h3>Требования к тестированию</h3>
+<h4>Тестирование требований</h4>
+<p>заполняются тестировщиками</p>
+<h3>Критерии приемки</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Исходные условия</th>
+<th style="text-align:left">Действие</th>
+<th style="text-align:left">Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Расходы 48 500 ₸, порог 50 000 ₸</td>
+<td style="text-align:left">Провести покупку на 1 500 ₸</td>
+<td style="text-align:left">Итог 50 000 ₸ и один push</td>
+</tr>
+<tr>
+<td style="text-align:left">Покупка 31 января в 23:58 на 4 000 ₸</td>
+<td style="text-align:left">Провести 1 февраля в 00:03 по Алматы</td>
+<td style="text-align:left">Февральский счётчик вырос на 4 000 ₸</td>
+</tr>
+<tr>
+<td style="text-align:left">Расходы 19 900 ₸, порог 20 000 ₸</td>
+<td style="text-align:left">Перевести 500 ₸</td>
+<td style="text-align:left">Счётчик показывает 19 900 ₸</td>
+</tr>
+</tbody>
+</table>
+<h3>Ревью требований</h3>
+<p>Документ (версия/дата) в источнике не заполнен. Пункты чек-листа приведены как в шаблоне, отметки не проставлены.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Проверка</th>
+<th style="text-align:left">Создано или доступно</th>
+<th style="text-align:left">Проверено</th>
+<th style="text-align:left">Примечания</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Техническое требование зафиксировано и покрывает бизнес-требование</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Функциональная спецификация имеет структурированное описание (по стандарту, шаблону)</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Sequence-диаграммы, предусмотрены взаимодействия систем, компонентов и решений</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Требование покрывает спецификацию UX/UI дизайна</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Реализация задачи/проекта предусматривает схему отката решений</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">При невозможности отката — варианты скрытия функционала</td>
+</tr>
+<tr>
+<td style="text-align:left">Требование может быть протестировано</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Требование предусматривает модель данных или поток, содержит описание</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Требование не имеет противоречий или явных показателей операционных рисков</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Требование содержит архитектуру и согласовано с архитекторами</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">Для архитектуры — чек-лист</td>
+</tr>
+<tr>
+<td style="text-align:left">Все изменения, влияющие на иные продукты/системы в требовании, согласованы с ответственными лицами</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Структура требований не несёт изменений и рисков информационной безопасности</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left">По информационной безопасности — чек-лист</td>
+</tr>
+<tr>
+<td style="text-align:left">В требовании присутствует схема полного бизнес-процесса и часть реализуемой доработки</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Требование носит интеграционный характер и имеет четкую постановку реализации интеграционного взаимодействия</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left">Да / Нет / Не требуется</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Поддерживается версионность документа / зафиксирована</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left">Да / Нет</td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<h3>Блок согласующих</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Подразделение</th>
+<th style="text-align:left">ФИО ответственного</th>
+<th style="text-align:left">Подпись</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Часть B. REST API</h2>
+<p>Дочерний документ части A: «Уведомление о расходах по карте — REST API».</p>
+<h3>Общие параметры</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Поле</th>
+<th style="text-align:left">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Description</strong></td>
+<td style="text-align:left">Сохранение порога. Функциональные требования: чтение порога</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>REST type</strong></td>
+<td style="text-align:left">GET</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Authorization</strong></td>
+<td style="text-align:left">Bearer, сессия владельца карты</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Controller</strong></td>
+<td style="text-align:left">AlertsController</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>URL type</strong></td>
+<td style="text-align:left">Dev / Prod</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Request URL</strong></td>
+<td style="text-align:left">Dev: <code>/alerts/saveLimit</code> . Prod: —</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CURL</strong></td>
+<td style="text-align:left"><code>curl -G &quot;$BASE/alerts/saveLimit&quot; -H &quot;Authorization: Bearer $TOKEN&quot; --data 'cardId=demo-42&amp;amount=50000&amp;enabled=1'</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Swagger</strong></td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Gitlab project</strong></td>
+<td style="text-align:left">Учебный контур</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Framework</strong></td>
+<td style="text-align:left">Учебный контур</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Author</strong></td>
+<td style="text-align:left">Школа тестирования</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Developer</strong></td>
+<td style="text-align:left">Команда практикума</td>
+</tr>
+</tbody>
+</table>
+<h3>Логика работы метода</h3>
+<ol>
+<li>Проверить пользовательскую сессию.</li>
+<li>Проверить принадлежность карты клиенту.</li>
+<li>Проверить сумму и переключатель.</li>
+<li>Заменить настройку и вернуть результат сохранения.</li>
+<li>При отклонении суммы вернуть прежнее состояние и результат ERROR.</li>
+</ol>
+<h3>Особые правила</h3>
+<ol>
+<li>Целое число тенге, обе границы включены.</li>
+<li>Повторное сохранение заменяет действующую настройку.</li>
+<li>Изменение порога сохраняет накопленные расходы.</li>
+</ol>
+<h3>Схема</h3>
+<pre><code class="language-text">Приложение → AlertsController → хранилище настроек → AlertsController → приложение.
+</code></pre>
+<h3>Параметры запроса</h3>
+<h4>Path-параметры</h4>
+<p>Не используются.</p>
+<h4>Query-параметры</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Parameter</th>
+<th style="text-align:left">Format</th>
+<th style="text-align:left">Size</th>
+<th style="text-align:left">Mandatory</th>
+<th style="text-align:left">Logic</th>
+<th style="text-align:left">Description</th>
+<th style="text-align:left">DB field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>cardId</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">1–64</td>
+<td style="text-align:left">Да</td>
+<td style="text-align:left">Карта клиента</td>
+<td style="text-align:left">Идентификатор карты</td>
+<td style="text-align:left"><code>card_id</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>amount</code></td>
+<td style="text-align:left">integer</td>
+<td style="text-align:left">32 bit</td>
+<td style="text-align:left">Да</td>
+<td style="text-align:left">1 000–1 000 000</td>
+<td style="text-align:left">Порог в тенге</td>
+<td style="text-align:left"><code>limit_kzt</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>enabled</code></td>
+<td style="text-align:left">integer</td>
+<td style="text-align:left">1 знак</td>
+<td style="text-align:left">Да</td>
+<td style="text-align:left">0 или 1</td>
+<td style="text-align:left">Признак включения</td>
+<td style="text-align:left"><code>enabled</code></td>
+</tr>
+</tbody>
+</table>
+<h4>Request body</h4>
+<ul>
+<li><strong>Content-Type:</strong> <code>application/json</code> .</li>
+<li>Тело не используется.</li>
+</ul>
+<h3>Ответ</h3>
+<p>Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Parameter</th>
+<th style="text-align:left">Format</th>
+<th style="text-align:left">Logic</th>
+<th style="text-align:left">Description</th>
+<th style="text-align:left">DB field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>result</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">OK / ERROR</td>
+<td style="text-align:left">Исход сохранения</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>amount</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">При успехе</td>
+<td style="text-align:left">Порог в тенге</td>
+<td style="text-align:left"><code>limit_kzt</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>enabled</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">«0» или «1»</td>
+<td style="text-align:left">Признак включения</td>
+<td style="text-align:left"><code>enabled</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>message</code></td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">При ошибке</td>
+<td style="text-align:left">Описание ошибки</td>
+<td style="text-align:left">—</td>
+</tr>
+</tbody>
+</table>
+<h3>Статусы</h3>
+<p><strong>200.</strong> Ответ в случае успешного выполнения метода.<br />
+<strong>400.</strong> Ответ в случае, если параметры запроса заполнены неверно.</p>
+<h4>200. Successful — Created</h4>
+<pre><code class="language-json">{&quot;result&quot;:&quot;OK&quot;,&quot;amount&quot;:&quot;50000&quot;,&quot;enabled&quot;:&quot;1&quot;}
+</code></pre>
+<p>или</p>
+<pre><code class="language-json">{&quot;result&quot;:&quot;ERROR&quot;,&quot;message&quot;:&quot;Проверьте сумму&quot;}
+</code></pre>
+<p><strong>401.</strong> Ответ в случае, если запрос выполнен без необходимой авторизации.<br />
+<strong>403.</strong> Ответ в случае, если на указанный ресурс доступ запрещен.<br />
+<strong>500.</strong> Ответ в случае, если произошла внутренняя ошибка сервера.</p>
+<h4>400. Unsuccessful — Bad request</h4>
+<pre><code class="language-json">{&quot;message&quot;:&quot;Некорректный запрос&quot;}
+</code></pre>
+<h4>401. Unsuccessful — Unauthorized</h4>
+<pre><code class="language-json">{&quot;message&quot;:&quot;Требуется вход&quot;}
+</code></pre>
+<h4>403. Unsuccessful — Forbidden</h4>
+<p>Для чужой карты возвращается 404, как и для отсутствующей карты.<br />
+<strong>404</strong></p>
+<pre><code class="language-json">{&quot;message&quot;:&quot;Карта не найдена&quot;}
+</code></pre>
+<h4>500. Unsuccessful — Internal server error</h4>
+<pre><code class="language-json">{&quot;message&quot;:&quot;Ошибка сервиса&quot;}
+</code></pre>
+</body></html>

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reqcheck"
+version = "0.1.0"
+description = "ИИ-агент статической проверки документов с требованиями по ISO/IEC/IEEE 29148 и IEEE 830"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7",
+  "jinja2>=3.1",
+  "typer>=0.12",
+  "rich>=13",
+  "python-dotenv>=1.0",
+  "pyyaml>=6",
+  "tenacity>=8",
+  "rapidfuzz>=3",
+  "pymupdf>=1.24",
+  "pymupdf4llm>=0.0.17",
+  "python-docx>=1.1",
+  "markdownify>=0.13",
+  "beautifulsoup4>=4.12",
+  "google-genai>=1.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+anthropic = ["anthropic>=0.40"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+reqcheck = "reqcheck.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+reqcheck = ["criteria/*.yaml", "prompts/*.md", "report/templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP042"]
