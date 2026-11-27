@@ -75,6 +75,7 @@ class LLMRunner:
         self.client = client
         self.settings = settings
         self._primary = client.model
+        self._exhausted: set[str] = set()  # модели с исчерпанной дневной квотой — в этом прогоне не используются
         self.stats = LLMStats()
         self.trace_dir = trace_dir
         self.log = log or (lambda msg: None)
@@ -90,9 +91,12 @@ class LLMRunner:
         """Запрос к модели, ответ проверяется pydantic-схемой. Повторяет при временных ошибках."""
         json_schema = inline_refs(schema.model_json_schema())
 
-        # Кэш: сначала текущая модель, затем остальные из цепочки (ответ резервной модели прошлого прогона
-        # тоже годится — в паспорте он учитывается под своей моделью).
-        chain = list(dict.fromkeys([self.client.model, self._primary, *self.settings.fallback_models]))
+        # Кэш: по умолчанию только ответы текущей модели — отчёт строит одна модель. В режиме
+        # LLM_CACHE_ANY_MODEL=1 (для оценки) годятся и ответы других моделей цепочки; в паспорте каждый
+        # ответ учитывается под своей моделью.
+        chain = [self.client.model]
+        if self.settings.cache_any_model:
+            chain = list(dict.fromkeys([self.client.model, self._primary, *self.settings.fallback_models]))
         for cm in chain:
             cached = self._cache_get(self._cache_key(cm, system, user, json_schema))
             if cached is None:
@@ -134,16 +138,28 @@ class LLMRunner:
 
     # ── внутреннее ───────────────────────────────────────────────────
 
-    def _switch_to_fallback(self, failed_model: str, reason: str = "перегружена у провайдера") -> bool:
-        """Переход на следующую резервную модель (для всех последующих запросов прогона)."""
+    def _chain(self) -> list[str]:
+        return list(dict.fromkeys([self._primary, *self.settings.fallback_models]))
+
+    def _switch_model(self, failed_model: str, *, exhausted: bool) -> bool:
+        """Переход на другую модель цепочки для всех последующих запросов прогона.
+
+        Исчерпанная квота исключает модель до конца прогона. Перегрузка временна: переход идёт по кругу,
+        и к перегруженной ранее модели можно вернуться. Возвращает False, если переходить некуда.
+        """
         with self._lock:
+            if exhausted:
+                self._exhausted.add(failed_model)
             if self.client.model != failed_model:
                 return True  # другой поток уже переключил
-            chain = [self._primary, *self.settings.fallback_models]
-            idx = chain.index(failed_model) if failed_model in chain else len(chain) - 1
-            if idx + 1 >= len(chain):
+            chain = self._chain()
+            start = chain.index(failed_model) + 1 if failed_model in chain else 0
+            ordered = chain[start:] + chain[:start]
+            candidates = [m for m in ordered if m != failed_model and m not in self._exhausted]
+            if not candidates:
                 return False
-            self.client.model = chain[idx + 1]
+            self.client.model = candidates[0]
+            reason = "исчерпала дневную квоту" if exhausted else "перегружена у провайдера"
             note = f"{failed_model} {reason} — переход на {self.client.model}"
             self.stats.fallbacks.append(note)
         self.log(note)
@@ -153,6 +169,7 @@ class LLMRunner:
         s = self.settings
         attempt = 0
         overloaded_in_row = 0
+        switches = 0
         while True:
             self._limiter.wait()
             model = self.client.model
@@ -166,8 +183,8 @@ class LLMRunner:
             except QuotaExhaustedError:
                 with self._lock:
                     self.stats.calls += 1
-                # у каждой модели своя дневная квота — переходим на следующую резервную
-                if self._switch_to_fallback(model, reason="исчерпала дневную квоту"):
+                # у каждой модели своя дневная квота — переходим на модель, у которой квота есть
+                if self._switch_model(model, exhausted=True):
                     overloaded_in_row = 0
                     attempt = 0
                     continue
@@ -177,9 +194,16 @@ class LLMRunner:
                     self.stats.calls += 1
                     self.stats.retries += 1
                 overloaded_in_row = overloaded_in_row + 1 if e.overloaded else 0
-                if overloaded_in_row >= s.overload_switch_after and self._switch_to_fallback(model):
+                chain_len = len(self._chain())
+                if (overloaded_in_row >= s.overload_switch_after and switches < 3 * chain_len
+                        and self._switch_model(model, exhausted=False)):
                     overloaded_in_row = 0
-                    attempt = 0
+                    switches += 1
+                    if switches % chain_len == 0:
+                        # обошли все модели по кругу — даём провайдеру время разгрузиться
+                        delay = min(90.0, 15.0 * (switches // chain_len)) + random.uniform(0, 3)
+                        self.log(f"[{label}] все модели перегружены — пауза {delay:.0f} с")
+                        time.sleep(delay)
                     continue
                 if attempt >= s.max_retries:
                     raise LLMError(f"[{label}] не удалось получить ответ после {attempt + 1} попыток: {e}") from e

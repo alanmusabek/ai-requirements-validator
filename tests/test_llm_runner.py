@@ -129,7 +129,7 @@ def test_cache_hit_from_fallback_model(tmp_path):
 
     client = FakeClient(handler, model="main")
     client.provider = "cached-test"
-    s = _settings(tmp_path, fallback_models=["backup"], overload_switch_after=1)
+    s = _settings(tmp_path, fallback_models=["backup"], overload_switch_after=1, cache_any_model=True)
     LLMRunner(client, s).call("t", "s", "u", Answer)
     client.model = "main"  # новый прогон снова начинает с основной модели
     r2 = LLMRunner(client, s)
@@ -153,3 +153,39 @@ def test_quota_exhausted_switches_to_fallback(tmp_path):
     runner = LLMRunner(client, _settings(tmp_path, fallback_models=["backup"]))
     assert runner.call("t", "s", "u", Answer).items[0].name == "backup"
     assert "дневную квоту" in runner.stats.fallbacks[0]
+
+
+def test_cache_is_model_specific_by_default(tmp_path):
+    client = FakeClient(lambda *a: {"items": [{"name": client.model}]}, model="m1")
+    client.provider = "cached-test"
+    s = _settings(tmp_path, fallback_models=["m2"])
+    LLMRunner(client, s).call("t", "s", "u", Answer)
+    client.model = "m2"
+    r2 = LLMRunner(client, s)
+    assert r2.call("t", "s", "u", Answer).items[0].name == "m2"  # ответ m1 не подмешан
+    assert r2.stats.cache_hits == 0
+
+
+def test_overload_rotates_back_and_skips_exhausted(tmp_path):
+    seen = []
+    state = {"backup_calls": 0}
+
+    def handler(*a):
+        m = client.model
+        seen.append(m)
+        if m == "c":
+            raise QuotaExhaustedError("день")
+        if m == "backup":
+            state["backup_calls"] += 1
+            raise TransientLLMError("503", overloaded=True)
+        if m == "main" and seen.count("main") == 1:
+            raise TransientLLMError("503", overloaded=True)
+        return {"items": [{"name": m}]}
+
+    client = FakeClient(handler, model="main")
+    runner = LLMRunner(client, _settings(tmp_path, fallback_models=["backup", "c"], overload_switch_after=1))
+    out = runner.call("t", "s", "u", Answer)
+    # main перегружена → backup перегружена → c без квоты (исключена) → снова main, она уже свободна
+    assert out.items[0].name == "main"
+    assert seen == ["main", "backup", "c", "main"]
+    assert "c" in runner._exhausted

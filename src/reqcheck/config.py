@@ -46,9 +46,10 @@ class Settings:
     rpm: int = 5  # запросов в минуту (бесплатный тариф Gemini: 5 RPM на модель)
     concurrency: int = 2
     max_retries: int = 6
-    request_timeout_s: int = 600
+    request_timeout_s: int = 360
     use_cache: bool = True
     cache_only: bool = False  # только ответы из кэша, без запросов к модели (оценка без затрат квоты)
+    cache_any_model: bool = False  # брать из кэша ответы любой модели цепочки (для оценки)
     cache_dir: Path = Path(".cache/llm")
     runs_dir: Path = Path("runs")
 
@@ -104,13 +105,14 @@ def load_settings(
     s.rpm = int(_env("LLM_RPM", "5"))
     s.concurrency = max(1, int(_env("LLM_CONCURRENCY", "2")))
     s.max_retries = int(_env("LLM_MAX_RETRIES", "6"))
-    s.request_timeout_s = int(_env("LLM_TIMEOUT_S", "600"))
+    s.request_timeout_s = int(_env("LLM_TIMEOUT_S", "360"))
     if use_cache is not None:
         s.use_cache = use_cache
     else:
         s.use_cache = _env("LLM_CACHE", "1") not in ("0", "false", "no")
     s.cache_dir = Path(_env("LLM_CACHE_DIR", ".cache/llm"))
     s.cache_only = _env("LLM_CACHE_ONLY", "0") in ("1", "true", "yes")
+    s.cache_any_model = _env("LLM_CACHE_ANY_MODEL", "0") in ("1", "true", "yes")
     s.runs_dir = Path(_env("RUNS_DIR", "runs"))
 
     if prov in KEY_VARS and not s.api_key:
