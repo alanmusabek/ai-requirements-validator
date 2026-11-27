@@ -25,6 +25,10 @@ from reqcheck.llm.base import (
 
 T = TypeVar("T", bound=BaseModel)
 
+
+class CacheMissError(LLMError):
+    """Режим «только кэш»: ответа нет в кэше, запрос к модели запрещён."""
+
 CACHE_VERSION = "1"
 
 
@@ -102,6 +106,9 @@ class LLMRunner:
                 self.stats.models_used[cm] = self.stats.models_used.get(cm, 0) + 1
             self._trace(label, system, user, cached, cached=True, model=cm)
             return data
+
+        if self.settings.cache_only:
+            raise CacheMissError(f"[{label}] ответа нет в кэше, а включён режим «только кэш» (LLM_CACHE_ONLY=1)")
 
         prompt = user
         last_error: Exception | None = None

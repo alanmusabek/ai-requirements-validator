@@ -85,13 +85,15 @@ def eval_extraction(rep: Report, golden: dict, mapper: LineMapper) -> dict:
 
 
 def eval_findings(rep: Report, golden: dict, mapper: LineMapper) -> dict | None:
-    """Сопоставление замечаний агента с эталоном по месту (пересечение строк).
+    """Сопоставление замечаний агента с эталоном: то же место (пересечение строк) И тот же предмет
+    (в заголовке/пояснении/цитате замечания есть ключевое слово эталонного дефекта).
 
-    Это приближённая автоматическая метрика: точное сопоставление по смыслу делает
-    eval/judge (LLM-судья) или ручная разметка.
+    Это приближённая автоматическая метрика без затрат квоты модели; спорные случаи проверяются вручную.
     """
     if not rep.findings:
         return None
+    from reqcheck.locate import normalize
+
     findings = rep.findings
     spans = {f.fid: _span(f.location) for f in findings}
     for f in findings:  # замечание может касаться нескольких требований — расширяем место
@@ -101,16 +103,20 @@ def eval_findings(rep: Report, golden: dict, mapper: LineMapper) -> dict | None:
             r = next((x for x in rep.requirements if x.rid == rid), None)
             if r:
                 spans[f.fid] |= _span(r.location)
+    texts = {f.fid: normalize(f"{f.title} {f.explanation} {f.quote} {f.recommendation}") for f in findings}
 
     defects = golden["defects"]
-    found, by_sev = [], Counter()
+    found: dict[str, list[str]] = {}
     total_sev = Counter(d["severity"] for d in defects)
+    by_sev = Counter()
     matched_findings: set[str] = set()
     for d in defects:
         lines = mapper.map_many(d["lines"])
-        hits = [f.fid for f in findings if spans[f.fid] & lines]
+        kws = [normalize(k) for k in d.get("keywords", [])]
+        hits = [f.fid for f in findings
+                if spans[f.fid] & lines and (not kws or any(k in texts[f.fid] for k in kws))]
         if hits:
-            found.append(d["id"])
+            found[d["id"]] = hits
             by_sev[d["severity"]] += 1
             matched_findings.update(hits)
     fp_on_non_defects = []
@@ -119,12 +125,19 @@ def eval_findings(rep: Report, golden: dict, mapper: LineMapper) -> dict | None:
         hits = [f.fid for f in findings if spans[f.fid] & lines and f.fid not in matched_findings]
         if hits:
             fp_on_non_defects.append((n["id"], hits))
+    sev_of = {f.fid: f.severity.value for f in findings}
+    crit_ok = [d["id"] for d in defects if d["severity"] == "critical" and d["id"] in found
+               and any(sev_of[h] == "critical" for h in found[d["id"]])]
     return {
         "findings": len(findings),
-        "golden_hit_by_location": f"{len(found)}/{len(defects)}",
-        "golden_hit_by_severity": {s: f"{by_sev[s]}/{total_sev[s]}" for s in ("critical", "major", "minor")},
+        "findings_by_severity": dict(Counter(f.severity.value for f in findings)),
+        "recall": f"{len(found)}/{len(defects)} ({100 * len(found) / len(defects):.0f}%)",
+        "recall_by_severity": {s: f"{by_sev[s]}/{total_sev[s]}" for s in ("critical", "major", "minor")},
+        "critical_rated_critical": f"{len(crit_ok)}/{total_sev['critical']}",
+        "matched_findings_share": f"{len(matched_findings)}/{len(findings)}",
         "golden_missed": [d["id"] for d in defects if d["id"] not in found],
-        "findings_outside_golden_places": [f.fid for f in findings if f.fid not in matched_findings],
+        "golden_with_duplicates": {k: v for k, v in found.items() if len(v) > 2},
+        "unmatched_findings": [f.fid for f in findings if f.fid not in matched_findings],
         "findings_on_non_defect_places": fp_on_non_defects,
     }
 

@@ -12,6 +12,7 @@
 #   severity  — critical | major | minor
 #   title     — краткая формулировка
 #   detail    — суть дефекта и почему это дефект
+#   keywords  — слова, по которым замечание агента сопоставляется с дефектом (вместе с местом)
 #
 # Каталог критериев:
 #   ISO/IEC/IEEE 29148:2018 п. 5.2.5 (отдельное требование):
@@ -37,6 +38,7 @@ defects:
   - id: G-01
     scope: set
     lines: [38, 64]
+    keywords: ["феврал"]
     quote: "Месяц определяется по дате совершения покупки в Алматы."
     criteria: [set_consistent, correct, verifiable]
     severity: critical
@@ -50,6 +52,7 @@ defects:
   - id: G-02
     scope: set
     lines: [39, 40]
+    keywords: ["один push", "одного push", "одним push", "один такой", "независимо от истории"]
     quote: "На карту приходится максимум один такой push за календарный месяц."
     criteria: [set_consistent, correct]
     severity: critical
@@ -62,6 +65,7 @@ defects:
   - id: G-03
     scope: set
     lines: [52, 29, 103]
+    keywords: ["чтени", "читает", "читать"]
     quote: "Приложение читает и сохраняет настройки через дочерний документ"
     criteria: [set_complete, set_consistent, complete]
     severity: critical
@@ -75,6 +79,7 @@ defects:
   - id: G-04
     scope: item
     lines: [104, 109]
+    keywords: ["get"]
     quote: "GET"
     criteria: [appropriate, correct, feasible]
     severity: critical
@@ -88,6 +93,7 @@ defects:
   - id: G-05
     scope: item
     lines: [163, 171, 121]
+    keywords: ["400", "200", "error"]
     quote: "{\"result\":\"ERROR\",\"message\":\"Проверьте сумму\"}"
     criteria: [unambiguous, verifiable, set_consistent]
     severity: critical
@@ -100,6 +106,7 @@ defects:
   - id: G-06
     scope: set
     lines: [61, 63, 64, 65]
+    keywords: ["критери", "покры", "сценари", "границ"]
     quote: "| Расходы 48 500 ₸, порог 50 000 ₸ | Провести покупку на 1 500 ₸ | Итог 50 000 ₸ и один push |"
     criteria: [set_validatable, set_complete]
     severity: critical
@@ -115,6 +122,7 @@ defects:
   - id: G-07
     scope: item
     lines: [37]
+    keywords: ["активн", "статус карт", "блокир", "перевыпуск"]
     quote: "Держатель активной карты KZT"
     criteria: [unambiguous, complete]
     severity: major
@@ -127,6 +135,7 @@ defects:
   - id: G-08
     scope: item
     lines: [37, 143, 144]
+    keywords: ["по умолчанию", "значение порога", "обязател"]
     quote: "По умолчанию уведомление выключено."
     criteria: [complete, unambiguous]
     severity: major
@@ -139,6 +148,7 @@ defects:
   - id: G-09
     scope: item
     lines: [37]
+    keywords: ["ф-1", "независим", "объедин", "составн"]
     quote: "Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно. По умолчанию уведомление выключено."
     criteria: [singular]
     severity: minor
@@ -150,6 +160,7 @@ defects:
   - id: G-10
     scope: item
     lines: [38]
+    keywords: ["алмат", "часов", "пояс"]
     quote: "по дате совершения покупки в Алматы"
     criteria: [unambiguous]
     severity: major
@@ -162,6 +173,7 @@ defects:
   - id: G-11
     scope: item
     lines: [38, 23]
+    keywords: ["что считается провед", "провед", "авториз", "холд", "клиринг"]
     quote: "В расходы входят проведённые покупки."
     criteria: [unambiguous, set_consistent]
     severity: major
@@ -174,6 +186,7 @@ defects:
   - id: G-12
     scope: item
     lines: [38]
+    keywords: ["возврат"]
     quote: "Возврат уменьшает расходы месяца исходной покупки."
     criteria: [complete]
     severity: major
@@ -186,6 +199,7 @@ defects:
   - id: G-13
     scope: item
     lines: [38]
+    keywords: ["тип операц", "типы операц", "оплат", "комисси", "прочих операц", "других операц", "иных операц"]
     quote: "Переводы и снятие наличных исключаются."
     criteria: [complete, unambiguous]
     severity: major
@@ -198,6 +212,7 @@ defects:
   - id: G-14
     scope: item
     lines: [38]
+    keywords: ["ф-2", "независим", "объедин", "составн"]
     quote: "Месяц определяется по дате совершения покупки в Алматы. В расходы входят проведённые покупки. Возврат уменьшает расходы месяца исходной покупки. Переводы и снятие наличных исключаются."
     criteria: [singular]
     severity: minor
@@ -209,6 +224,7 @@ defects:
   - id: G-15
     scope: item
     lines: [39, 38]
+    keywords: ["календарн"]
     quote: "за календарный месяц"
     criteria: [unambiguous]
     severity: major
@@ -222,6 +238,7 @@ defects:
   - id: G-16
     scope: item
     lines: [39]
+    keywords: ["включ", "уже выше", "уже равн", "превыша"]
     quote: "Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push."
     criteria: [complete]
     severity: major
@@ -234,6 +251,7 @@ defects:
   - id: G-17
     scope: item
     lines: [39, 46]
+    keywords: ["получает", "доставк", "клиент получ"]
     quote: "клиент получает push"
     criteria: [verifiable, set_consistent]
     severity: major
@@ -248,6 +266,7 @@ defects:
   - id: G-18
     scope: item
     lines: [40]
+    keywords: ["ниже накоплен", "уже накопил", "превышает новый", "снижа", "новый порог ниже", "уже равны"]
     quote: "Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки."
     criteria: [complete, unambiguous]
     severity: major
@@ -263,6 +282,7 @@ defects:
   - id: G-19
     scope: item
     lines: [23]
+    keywords: ["в момент", "бюджет", "измерим"]
     quote: "Дать клиенту возможность узнать о достижении личного бюджета в момент покупки."
     criteria: [verifiable, unambiguous]
     severity: major
@@ -275,6 +295,7 @@ defects:
   - id: G-20
     scope: item
     lines: [29]
+    keywords: ["ошибк", "сообщени", "текст"]
     quote: "При ошибке ввода сообщение появляется под полем."
     criteria: [complete, verifiable]
     severity: major
@@ -287,6 +308,7 @@ defects:
   - id: G-21
     scope: item
     lines: [29]
+    keywords: ["сумма за месяц", "суммы за месяц", "сумму за месяц"]
     quote: "сумма за месяц"
     criteria: [unambiguous, complete]
     severity: major
@@ -299,6 +321,7 @@ defects:
   - id: G-22
     scope: set
     lines: [34]
+    keywords: ["успешн", "ветв", "альтернатив", "возврат"]
     quote: "Проведение покупки → пересчёт расходов → проверка порога → при достижении отправка push → завершение."
     criteria: [set_complete, complete]
     severity: major
@@ -311,6 +334,7 @@ defects:
   - id: G-23
     scope: item
     lines: [43]
+    keywords: ["какая сумма", "какую сумму", "текст push", "шаблон", "значения поля"]
     quote: "передать последние четыре цифры карты и сумму при достижении порога"
     criteria: [complete, unambiguous]
     severity: major
@@ -325,6 +349,7 @@ defects:
   - id: G-24
     scope: item
     lines: [46]
+    keywords: ["минут", "перцентил", "отсчет", "отсчёт", "сервис"]
     quote: "Сервис передаёт push на отправку в течение минуты после получения события."
     criteria: [unambiguous, verifiable]
     severity: major
@@ -337,6 +362,7 @@ defects:
   - id: G-25
     scope: item
     lines: [119, 37]
+    keywords: ["активн", "kzt", "валют"]
     quote: "3. Проверить сумму и переключатель."
     criteria: [complete, set_consistent]
     severity: major
@@ -349,6 +375,7 @@ defects:
   - id: G-26
     scope: set
     lines: [46]
+    keywords: ["нефункциональн", "доступност", "безопасност", "нагрузк"]
     quote: "Сервис передаёт push на отправку в течение минуты после получения события."
     criteria: [set_complete]
     severity: major
@@ -361,6 +388,7 @@ defects:
   - id: G-27
     scope: item
     lines: [49]
+    keywords: ["накоплен", "тип операци", "связ", "enabled", "признак"]
     quote: "Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге."
     criteria: [complete]
     severity: major
@@ -374,6 +402,7 @@ defects:
   - id: G-28
     scope: item
     lines: [49]
+    keywords: ["тиын", "единиц"]
     quote: "сумму покупки в тиынах"
     criteria: [set_consistent, unambiguous]
     severity: minor
@@ -383,6 +412,7 @@ defects:
   - id: G-29
     scope: set
     lines: [49]
+    keywords: ["хранени", "срок", "защит", "персональн"]
     quote: "Хранить идентификатор карты"
     criteria: [set_complete]
     severity: major
@@ -394,6 +424,7 @@ defects:
   - id: G-30
     scope: item
     lines: [52]
+    keywords: ["идемпотент", "повторн", "ключ", "дубл"]
     quote: "Повторная доставка одного события процессинга сохраняет исходный итог."
     criteria: [complete, unambiguous]
     severity: major
@@ -406,6 +437,7 @@ defects:
   - id: G-31
     scope: item
     lines: [52]
+    keywords: ["независим", "объедин", "составн", "два"]
     quote: "Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API». Повторная доставка одного события процессинга сохраняет исходный итог."
     criteria: [singular]
     severity: minor
@@ -417,6 +449,7 @@ defects:
   - id: G-32
     scope: set
     lines: [57]
+    keywords: ["тестировщик", "тестировани", "заполня"]
     quote: "заполняются тестировщиками"
     criteria: [set_validatable, set_complete]
     severity: major
@@ -426,6 +459,7 @@ defects:
   - id: G-33
     scope: item
     lines: [63, 65]
+    keywords: ["исходн", "предуслов", "включен", "услови"]
     quote: "Итог 50 000 ₸ и один push"
     criteria: [verifiable, complete]
     severity: major
@@ -438,6 +472,7 @@ defects:
   - id: G-34
     scope: set
     lines: [68]
+    keywords: ["верси", "дат"]
     quote: "Документ (версия/дата) в источнике не заполнен."
     criteria: [traceable, modifiable]
     severity: major
@@ -449,6 +484,7 @@ defects:
   - id: G-35
     scope: set
     lines: [68, 70, 85]
+    keywords: ["чек-лист", "чеклист", "отметк"]
     quote: "Пункты чек-листа приведены как в шаблоне, отметки не проставлены."
     criteria: [set_validatable]
     severity: major
@@ -458,6 +494,7 @@ defects:
   - id: G-36
     scope: set
     lines: [76]
+    keywords: ["откат", "скрыти", "feature"]
     quote: "Реализация задачи/проекта предусматривает схему отката решений"
     criteria: [set_complete]
     severity: major
@@ -467,6 +504,7 @@ defects:
   - id: G-37
     scope: set
     lines: [89, 91]
+    keywords: ["согласу", "согласован", "подпис"]
     quote: "| Подразделение | ФИО ответственного | Подпись |"
     criteria: [set_feasible, traceable]
     severity: major
@@ -478,6 +516,7 @@ defects:
   - id: G-38
     scope: set
     lines: [36, 37, 38, 39, 40]
+    keywords: ["приоритет", "ранжир"]
     quote: "#### Функциональные требования"
     criteria: [ranked]
     severity: minor
@@ -487,6 +526,7 @@ defects:
   - id: G-39
     scope: set
     lines: [23, 39, 40, 63, 65, 126]
+    keywords: ["термин", "глоссари", "по-разному", "единообраз"]
     quote: "При изменении порога накопленная сумма сохраняется."
     criteria: [set_comprehensible]
     severity: major
@@ -502,6 +542,7 @@ defects:
   - id: G-40
     scope: item
     lines: [103]
+    keywords: ["чтение порога", "назначени", "description"]
     quote: "Сохранение порога. Функциональные требования: чтение порога"
     criteria: [correct, unambiguous]
     severity: major
@@ -511,6 +552,7 @@ defects:
   - id: G-41
     scope: item
     lines: [108, 110]
+    keywords: ["prod", "swagger"]
     quote: "Prod: —"
     criteria: [complete]
     severity: major
@@ -520,6 +562,7 @@ defects:
   - id: G-42
     scope: item
     lines: [121, 156]
+    keywords: ["прежнее состояние", "прежн"]
     quote: "5. При отклонении суммы вернуть прежнее состояние и результат ERROR."
     criteria: [set_consistent, unambiguous]
     severity: major
@@ -532,6 +575,7 @@ defects:
   - id: G-43
     scope: item
     lines: [151, 165]
+    keywords: ["201", "created"]
     quote: "Если результат 200 или 201 — успешный."
     criteria: [unambiguous, set_consistent]
     severity: major
@@ -541,6 +585,7 @@ defects:
   - id: G-44
     scope: item
     lines: [175, 188, 189, 190]
+    keywords: ["403", "404"]
     quote: "Для чужой карты возвращается 404, как и для отсутствующей карты."
     criteria: [set_consistent, unambiguous]
     severity: major
@@ -553,6 +598,7 @@ defects:
   - id: G-45
     scope: item
     lines: [143, 144, 156, 157]
+    keywords: ["тип", "string", "integer"]
     quote: "| `enabled` | string | «0» или «1» | Признак включения | `enabled` |"
     criteria: [set_consistent]
     severity: minor
@@ -562,6 +608,7 @@ defects:
   - id: G-46
     scope: item
     lines: [147, 148]
+    keywords: ["content-type", "тело"]
     quote: "Тело не используется."
     criteria: [correct]
     severity: minor
@@ -571,6 +618,7 @@ defects:
   - id: G-47
     scope: item
     lines: [124]
+    keywords: ["границ", "1 000"]
     quote: "1. Целое число тенге, обе границы включены."
     criteria: [modifiable, complete]
     severity: minor
@@ -580,6 +628,7 @@ defects:
   - id: G-48
     scope: item
     lines: [126, 40]
+    keywords: ["дублир", "дубл", "ф-4"]
     quote: "3. Изменение порога сохраняет накопленные расходы."
     criteria: [appropriate, modifiable]
     severity: minor
@@ -589,6 +638,7 @@ defects:
   - id: G-49
     scope: item
     lines: [155, 180]
+    keywords: ["result"]
     quote: "| `result` | string | OK / ERROR | Исход сохранения | — |"
     criteria: [set_consistent]
     severity: minor
@@ -598,6 +648,7 @@ defects:
   - id: G-50
     scope: set
     lines: [26, 43, 130]
+    keywords: ["архитектур"]
     quote: "Мобильное приложение → сервис настроек."
     criteria: [set_complete]
     severity: minor

@@ -27,7 +27,10 @@ from reqcheck.models import (
 from reqcheck.prompts import render
 from reqcheck.stages.common import anchor_quote, parallel_map, req_brief, temp_fid, valid_rids
 
-BATCH_SIZE = 8
+# Пакет до 10 требований. Сравнение по эталону: пакеты по ~19 требований теряют около 10% дефектов
+# (модель рассеивает внимание), а пакеты по 8–10 — нет. Модель называет только проблемные критерии,
+# поэтому ответ компактный, и весь прогон укладывается в дневную квоту бесплатного тарифа (20 запросов).
+BATCH_SIZE = 10
 
 _CATALOG = load_catalog()
 ITEM_KEYS: tuple[str, ...] = tuple(c.key for c in _CATALOG.item)
@@ -54,7 +57,7 @@ class LLMFinding(BaseModel):
 
 class LLMItemResult(BaseModel):
     rid: str
-    verdicts: list[LLMVerdict]
+    verdicts: list[LLMVerdict] = Field(default_factory=list, description="Только невыполненные/неприменимые критерии")
     findings: list[LLMFinding] = Field(default_factory=list)
 
 
@@ -63,17 +66,16 @@ class LLMItemBatch(BaseModel):
 
 
 def make_batches(reqs: list[Requirement], size: int = BATCH_SIZE) -> list[list[Requirement]]:
-    """Пакеты по порядку документа; новый пакет начинается на границе раздела, если текущий заполнен наполовину."""
-    batches: list[list[Requirement]] = []
-    cur: list[Requirement] = []
-    for r in reqs:
-        section = tuple(r.location.section_path)
-        if cur and (len(cur) >= size or (tuple(cur[-1].location.section_path) != section and len(cur) >= size // 2)):
-            batches.append(cur)
-            cur = []
-        cur.append(r)
-    if cur:
-        batches.append(cur)
+    """Делит требования (в порядке документа) на минимальное число пакетов примерно равного размера."""
+    if not reqs:
+        return []
+    n = -(-len(reqs) // size)  # число пакетов, округление вверх
+    base, extra = divmod(len(reqs), n)
+    batches, pos = [], 0
+    for i in range(n):
+        k = base + (1 if i < extra else 0)
+        batches.append(reqs[pos:pos + k])
+        pos += k
     return batches
 
 
@@ -97,7 +99,7 @@ def item_check_stage(ctx) -> None:
         label = f"item-{i:02d}-{batch[0].rid}-{batch[-1].rid}"
         return batch, ctx.llm.call(label, system, user, LLMItemBatch)
 
-    batches = make_batches(reqs)
+    batches = make_batches(reqs, BATCH_SIZE)
     ctx.log(f"Проверка требований: {len(reqs)} требований, пакетов — {len(batches)}")
     results = parallel_map(run_batch, list(enumerate(batches, 1)), ctx.settings.concurrency)
 
@@ -162,9 +164,10 @@ def apply_item_result(ctx, req: Requirement, item: LLMItemResult) -> None:
         if a.verdict == Verdict.violation and not a.finding_ids:
             a.verdict = Verdict.unclear  # нарушение без доказательства в отчёт как нарушение не идёт
 
-    missing = [k for k in ITEM_KEYS if k not in verdicts]
-    if missing:
-        ctx.report.notes.append(f"{req.rid}: модель не дала вердикт по критериям {', '.join(missing)}.")
+    # критерии, не названные моделью, проверены и выполнены
+    for k in ITEM_KEYS:
+        if k not in verdicts:
+            verdicts[k] = CriterionAssessment(requirement_id=req.rid, criterion=k, verdict=Verdict.ok)
     ctx.report.assessments.extend(verdicts[k] for k in ITEM_KEYS if k in verdicts)
 
 

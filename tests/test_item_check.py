@@ -78,8 +78,9 @@ def test_item_check_reconciliation(tmp_path, example_md):
     ids = next(f for f in rep.findings if f.criterion == "traceable")
     assert ids.scope == "set" and ids.requirement_ids == ["R-01"]
     assert a[("R-01", "traceable")].verdict == Verdict.violation
-    # недостающий вердикт отмечен в журнале
-    assert any("R-01" in n and "не дала вердикт" in n for n in rep.notes)
+    # критерии, которые модель не назвала, считаются выполненными
+    assert a[("R-01", "feasible")].verdict == Verdict.ok
+    assert len([x for x in rep.assessments if x.requirement_id == "R-01"]) == len(ITEM_KEYS)
     # окончательная нумерация и ссылки
     assert sorted(f.fid for f in rep.findings) == [f"F-{i:03d}" for i in range(1, len(rep.findings) + 1)]
     assert all(fid.startswith("F-") for x in rep.assessments for fid in x.finding_ids)

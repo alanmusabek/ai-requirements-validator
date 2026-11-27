@@ -19,7 +19,7 @@ from reqcheck.prompts import render
 from reqcheck.stages.common import anchor_quote, parallel_map, req_brief, temp_fid, valid_rids
 from reqcheck.stages.item_check import make_batches
 
-BATCH_SIZE = 10
+BATCH_SIZE = 20
 
 
 class AmbiguityFinding(BaseModel):
