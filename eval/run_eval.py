@@ -94,7 +94,9 @@ def eval_findings(rep: Report, golden: dict, mapper: LineMapper) -> dict | None:
         return None
     findings = rep.findings
     spans = {f.fid: _span(f.location) for f in findings}
-    for f in findings:  # замечание к набору может касаться нескольких требований — расширяем место
+    for f in findings:  # замечание может касаться нескольких требований — расширяем место
+        if f.origin == "structure" or len(f.requirement_ids) > 4:
+            continue  # сводные замечания («нет ID у 46 требований») не должны засчитываться за всё подряд
         for rid in f.requirement_ids:
             r = next((x for x in rep.requirements if x.rid == rid), None)
             if r:

@@ -98,7 +98,9 @@
 *Место:* {{ q.location.label() }} · *Тип:* {{ TYPE[q.type] }}
 
 {% set fs = r.findings_for(q.rid) | sort(attribute="fid") %}
-{% set item_fs = fs | selectattr("scope", "equalto", "item") | list %}
+{% set item_fs = [] %}
+{% set linked_fs = [] %}
+{% for f in fs if f.scope == "item" %}{% if f.requirement_ids[0] == q.rid %}{% set _ = item_fs.append(f) %}{% else %}{% set _ = linked_fs.append(f) %}{% endif %}{% endfor %}
 {% if item_fs %}
 {% for f in item_fs | sort(attribute="severity.value") %}
 - {{ SEV_ICON[f.severity] }} **{{ f.fid }} · {{ catalog.name(f.criterion) }} · {{ SEV[f.severity] }}.** {{ f.title }}
@@ -113,7 +115,17 @@
 {% endif %}
 {% endfor %}
 {% else %}
-Нарушений не выявлено.
+Собственных нарушений не выявлено.
+{% endif %}
+{% if linked_fs %}
+
+*Связано с замечаниями к другим требованиям:* {% for f in linked_fs %}{{ f.fid }} ({{ f.requirement_ids[0] }}: {{ f.title }}){% if not loop.last %}; {% endif %}{% endfor %}.
+{% endif %}
+{% set unclear = [] %}
+{% for c in item_criteria %}{% set a = assess.get((q.rid, c.key)) %}{% if a and a.verdict == Verdict.unclear and not a.finding_ids %}{% set _ = unclear.append(c.name ~ " — " ~ (a.note or "нужно уточнение")) %}{% endif %}{% endfor %}
+{% if unclear %}
+
+*Требует уточнения:* {{ unclear | join("; ") }}.
 {% endif %}
 {% set set_refs = fs | selectattr("scope", "equalto", "set") | list %}
 {% if set_refs %}

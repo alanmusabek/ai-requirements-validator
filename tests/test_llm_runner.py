@@ -141,3 +141,15 @@ def test_inline_refs():
     schema = inline_refs(Answer.model_json_schema())
     assert "$defs" not in schema
     assert schema["properties"]["items"]["items"]["properties"]["name"]["type"] == "string"
+
+
+def test_quota_exhausted_switches_to_fallback(tmp_path):
+    def handler(*a):
+        if client.model == "main":
+            raise QuotaExhaustedError("день")
+        return {"items": [{"name": client.model}]}
+
+    client = FakeClient(handler, model="main")
+    runner = LLMRunner(client, _settings(tmp_path, fallback_models=["backup"]))
+    assert runner.call("t", "s", "u", Answer).items[0].name == "backup"
+    assert "дневную квоту" in runner.stats.fallbacks[0]

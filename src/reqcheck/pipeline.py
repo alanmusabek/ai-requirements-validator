@@ -39,10 +39,20 @@ Stage = tuple[str, Callable[[RunContext], None]]
 
 def default_stages() -> list[Stage]:
     """Этапы подключаются по мере реализации."""
+    from reqcheck.stages.ambiguity import ambiguity_stage
     from reqcheck.stages.extract import extract_stage
+    from reqcheck.stages.finalize import finalize_stage
+    from reqcheck.stages.item_check import item_check_stage
+    from reqcheck.stages.lint import lint_stage
+    from reqcheck.stages.structure import compound_findings_stage
 
     return [
         ("нарезка требований", extract_stage),
+        ("лексическая проверка", lint_stage),
+        ("проверка каждого требования", item_check_stage),
+        ("поиск двусмысленностей", ambiguity_stage),
+        ("составные пункты", compound_findings_stage),
+        ("нумерация замечаний", finalize_stage),
     ]
 
 

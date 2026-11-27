@@ -18,7 +18,7 @@ DEFAULT_MODELS = {
 
 # Резервные модели: если основная перегружена у провайдера (503/504), агент переходит на следующую.
 DEFAULT_FALLBACKS = {
-    "gemini": ["gemini-3.6-flash", "gemini-3.5-flash"],
+    "gemini": ["gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash"],
 }
 
 KEY_VARS = {
@@ -42,7 +42,7 @@ class Settings:
     base_url: str = ""
     temperature: float | None = None  # None — значение провайдера по умолчанию
     thinking: str = "high"  # уровень рассуждений для моделей, которые его поддерживают
-    rpm: int = 10  # запросов в минуту (ограничитель частоты)
+    rpm: int = 5  # запросов в минуту (бесплатный тариф Gemini: 5 RPM на модель)
     concurrency: int = 2
     max_retries: int = 6
     request_timeout_s: int = 300
@@ -99,7 +99,7 @@ def load_settings(
     temp = _env("LLM_TEMPERATURE")
     s.temperature = float(temp) if temp else None
     s.thinking = _env("LLM_THINKING", "high").lower()
-    s.rpm = int(_env("LLM_RPM", "10"))
+    s.rpm = int(_env("LLM_RPM", "5"))
     s.concurrency = max(1, int(_env("LLM_CONCURRENCY", "2")))
     s.max_retries = int(_env("LLM_MAX_RETRIES", "6"))
     s.request_timeout_s = int(_env("LLM_TIMEOUT_S", "300"))

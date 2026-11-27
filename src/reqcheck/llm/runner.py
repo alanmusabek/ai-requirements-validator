@@ -127,7 +127,7 @@ class LLMRunner:
 
     # ── внутреннее ───────────────────────────────────────────────────
 
-    def _switch_to_fallback(self, failed_model: str) -> bool:
+    def _switch_to_fallback(self, failed_model: str, reason: str = "перегружена у провайдера") -> bool:
         """Переход на следующую резервную модель (для всех последующих запросов прогона)."""
         with self._lock:
             if self.client.model != failed_model:
@@ -137,7 +137,7 @@ class LLMRunner:
             if idx + 1 >= len(chain):
                 return False
             self.client.model = chain[idx + 1]
-            note = f"{failed_model} перегружена у провайдера — переход на {self.client.model}"
+            note = f"{failed_model} {reason} — переход на {self.client.model}"
             self.stats.fallbacks.append(note)
         self.log(note)
         return True
@@ -157,6 +157,13 @@ class LLMRunner:
                     temperature=s.temperature, thinking=s.thinking, timeout_s=s.request_timeout_s,
                 )
             except QuotaExhaustedError:
+                with self._lock:
+                    self.stats.calls += 1
+                # у каждой модели своя дневная квота — переходим на следующую резервную
+                if self._switch_to_fallback(model, reason="исчерпала дневную квоту"):
+                    overloaded_in_row = 0
+                    attempt = 0
+                    continue
                 raise
             except TransientLLMError as e:
                 with self._lock:
