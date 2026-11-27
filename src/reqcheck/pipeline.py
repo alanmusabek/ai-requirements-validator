@@ -98,6 +98,8 @@ def run(
     passport.llm_cache_hits = st.cache_hits
     passport.tokens_in = st.tokens_in
     passport.tokens_out = st.tokens_out
+    passport.models_used = dict(st.models_used)
+    passport.model_switches = list(st.fallbacks)
     if st.retries:
         report.notes.append(f"Повторных запросов к модели из-за временных ошибок: {st.retries}.")
     if run_dir:

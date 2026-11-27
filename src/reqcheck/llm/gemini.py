@@ -51,7 +51,7 @@ class GeminiClient(LLMClient):
         except errors.ClientError as e:  # 4xx
             raise _map_client_error(e) from e
         except errors.ServerError as e:  # 5xx
-            raise TransientLLMError(f"Gemini {e.code}: {e.message}") from e
+            raise TransientLLMError(f"Gemini {e.code}: {e.message}", overloaded=e.code in (503, 504)) from e
         except Exception as e:  # сетевые ошибки и таймауты
             if _is_network(e):
                 raise TransientLLMError(f"Gemini: сетевая ошибка: {e}") from e

@@ -16,6 +16,11 @@ DEFAULT_MODELS = {
     "fake": "fake-model",
 }
 
+# Резервные модели: если основная перегружена у провайдера (503/504), агент переходит на следующую.
+DEFAULT_FALLBACKS = {
+    "gemini": ["gemini-3.6-flash", "gemini-3.5-flash"],
+}
+
 KEY_VARS = {
     "gemini": "GEMINI_API_KEY",
     "openai": "OPENAI_API_KEY",
@@ -31,6 +36,8 @@ class ConfigError(RuntimeError):
 class Settings:
     provider: str = "gemini"
     model: str = ""
+    fallback_models: list[str] = field(default_factory=list)
+    overload_switch_after: int = 1  # сколько ответов «перегружена» подряд терпеть до перехода на резервную
     api_key: str = field(default="", repr=False)  # никогда не выводится
     base_url: str = ""
     temperature: float | None = None  # None — значение провайдера по умолчанию
@@ -48,6 +55,7 @@ class Settings:
         return {
             "provider": self.provider,
             "model": self.model,
+            "fallback_models": ", ".join(self.fallback_models) or "нет",
             "temperature": "по умолчанию провайдера" if self.temperature is None else str(self.temperature),
             "thinking": self.thinking,
             "rpm": str(self.rpm),
@@ -79,6 +87,10 @@ def load_settings(
     prefix = prov.upper()
     s = Settings(provider=prov)
     s.model = model or _env(f"{prefix}_MODEL") or DEFAULT_MODELS[prov]
+    fb = os.environ.get(f"{prefix}_FALLBACK_MODELS")
+    fallbacks = [m.strip() for m in fb.split(",") if m.strip()] if fb is not None \
+        else DEFAULT_FALLBACKS.get(prov, [])
+    s.fallback_models = [m for m in dict.fromkeys(fallbacks) if m != s.model]
     s.api_key = _env(KEY_VARS[prov]) if prov in KEY_VARS else ""
     s.base_url = _env(f"{prefix}_BASE_URL")
     if prov == "ollama" and not s.base_url:

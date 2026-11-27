@@ -29,6 +29,12 @@
 | Длительность | {{ "%.0f" | format(p.duration_s) }} с |
 {% endif %}
 | Модель | {{ p.model | cell }} (провайдер: {{ p.provider | cell }}) |
+{% if p.models_used and (p.models_used | length > 1 or p.model not in p.models_used) %}
+| Фактически ответили модели | {% for m, n in p.models_used.items() %}{{ m | cell }} — {{ n }}{% if not loop.last %}; {% endif %}{% endfor %} |
+{% endif %}
+{% if p.model_switches %}
+| Переключения модели | {{ p.model_switches | join("; ") | cell }} |
+{% endif %}
 | Версия агента | `{{ p.agent_version | cell }}` |
 | Вызовов модели | {{ p.llm_calls }}{% if p.llm_cache_hits %} (ещё {{ p.llm_cache_hits }} ответов взято из кэша){% endif %} |
 | Токены (вход / выход) | {{ "{:,}".format(p.tokens_in).replace(",", " ") }} / {{ "{:,}".format(p.tokens_out).replace(",", " ") }} |

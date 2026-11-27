@@ -241,7 +241,9 @@ class RunPassport(BaseModel):
     started_at: datetime
     finished_at: datetime | None = None
     provider: str
-    model: str
+    model: str  # модель, указанная в настройках
+    models_used: dict[str, int] = Field(default_factory=dict)  # какие модели фактически дали ответы
+    model_switches: list[str] = Field(default_factory=list)  # переходы на резервные модели
     agent_version: str
     params: dict[str, str] = Field(default_factory=dict)
     llm_calls: int = 0

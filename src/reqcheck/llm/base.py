@@ -23,9 +23,10 @@ class LLMError(RuntimeError):
 class TransientLLMError(LLMError):
     """Временная ошибка: имеет смысл повторить запрос."""
 
-    def __init__(self, message: str, retry_after: float | None = None) -> None:
+    def __init__(self, message: str, retry_after: float | None = None, overloaded: bool = False) -> None:
         super().__init__(message)
         self.retry_after = retry_after
+        self.overloaded = overloaded  # модель перегружена у провайдера — повод перейти на резервную
 
 
 class QuotaExhaustedError(LLMError):

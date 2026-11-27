@@ -91,6 +91,52 @@ def test_trace_written(tmp_path):
     assert len(files) == 1
 
 
+def test_fallback_on_overload(tmp_path):
+    seen = []
+
+    def handler(*a):
+        seen.append(client.model)
+        if client.model == "main":
+            raise TransientLLMError("503 high demand", overloaded=True)
+        return {"items": [{"name": client.model}]}
+
+    client = FakeClient(handler, model="main")
+    runner = LLMRunner(client, _settings(tmp_path, fallback_models=["backup"], overload_switch_after=2))
+    out = runner.call("t", "s", "u", Answer)
+    assert out.items[0].name == "backup"
+    assert seen == ["main", "main", "backup"]
+    assert runner.stats.models_used == {"backup": 1}
+    assert runner.stats.fallbacks and "main" in runner.stats.fallbacks[0]
+    # переключение «липкое»: следующий запрос сразу идёт в резервную модель
+    runner.call("t2", "s", "u2", Answer)
+    assert seen[-1] == "backup" and seen.count("main") == 2
+
+
+def test_no_fallback_left_raises(tmp_path):
+    def handler(*a):
+        raise TransientLLMError("503", overloaded=True)
+
+    runner = LLMRunner(FakeClient(handler, model="main"), _settings(tmp_path, fallback_models=[]))
+    with pytest.raises(LLMError):
+        runner.call("t", "s", "u", Answer)
+
+
+def test_cache_hit_from_fallback_model(tmp_path):
+    def handler(*a):
+        if client.model == "main":
+            raise TransientLLMError("503", overloaded=True)
+        return {"items": []}
+
+    client = FakeClient(handler, model="main")
+    client.provider = "cached-test"
+    s = _settings(tmp_path, fallback_models=["backup"], overload_switch_after=1)
+    LLMRunner(client, s).call("t", "s", "u", Answer)
+    client.model = "main"  # новый прогон снова начинает с основной модели
+    r2 = LLMRunner(client, s)
+    r2.call("t", "s", "u", Answer)
+    assert r2.stats.cache_hits == 1 and r2.stats.models_used == {"backup": 1}
+
+
 def test_inline_refs():
     schema = inline_refs(Answer.model_json_schema())
     assert "$defs" not in schema

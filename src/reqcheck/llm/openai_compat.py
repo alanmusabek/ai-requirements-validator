@@ -41,7 +41,9 @@ class OpenAICompatClient(LLMClient):
             resp = self._client.chat.completions.create(**kwargs)
         except openai.RateLimitError as e:
             raise TransientLLMError(f"{self.provider} 429: {e}") from e
-        except (openai.APITimeoutError, openai.APIConnectionError, openai.InternalServerError) as e:
+        except openai.InternalServerError as e:
+            raise TransientLLMError(f"{self.provider}: {e}", overloaded=e.status_code in (503, 504, 529)) from e
+        except (openai.APITimeoutError, openai.APIConnectionError) as e:
             raise TransientLLMError(f"{self.provider}: {e}") from e
         except openai.BadRequestError as e:
             # часть совместимых серверов не поддерживает json_schema — пробуем json_object

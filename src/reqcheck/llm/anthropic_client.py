@@ -47,7 +47,7 @@ class AnthropicClient(LLMClient):
             raise LLMError("anthropic: ключ не принят. Проверьте ANTHROPIC_API_KEY в .env.") from e
         except anthropic.APIStatusError as e:
             if e.status_code == 529:
-                raise TransientLLMError(f"anthropic перегружен: {e}") from e
+                raise TransientLLMError(f"anthropic перегружен: {e}", overloaded=True) from e
             raise LLMError(f"anthropic: {e}") from e
 
         if resp.stop_reason == "max_tokens":

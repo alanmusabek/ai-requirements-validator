@@ -7,7 +7,7 @@ import json
 import random
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TypeVar
 
@@ -36,6 +36,8 @@ class LLMStats:
     tokens_out: int = 0
     retries: int = 0
     validation_retries: int = 0
+    models_used: dict[str, int] = field(default_factory=dict)  # сколько ответов дала каждая модель
+    fallbacks: list[str] = field(default_factory=list)  # журнал переключений на резервные модели
 
 
 class RateLimiter:
@@ -68,6 +70,7 @@ class LLMRunner:
     ) -> None:
         self.client = client
         self.settings = settings
+        self._primary = client.model
         self.stats = LLMStats()
         self.trace_dir = trace_dir
         self.log = log or (lambda msg: None)
@@ -82,23 +85,28 @@ class LLMRunner:
     def call(self, label: str, system: str, user: str, schema: type[T]) -> T:
         """Запрос к модели, ответ проверяется pydantic-схемой. Повторяет при временных ошибках."""
         json_schema = inline_refs(schema.model_json_schema())
-        key = self._cache_key(system, user, json_schema)
 
-        cached = self._cache_get(key)
-        if cached is not None:
+        # Кэш: сначала текущая модель, затем остальные из цепочки (ответ резервной модели прошлого прогона
+        # тоже годится — в паспорте он учитывается под своей моделью).
+        chain = list(dict.fromkeys([self.client.model, self._primary, *self.settings.fallback_models]))
+        for cm in chain:
+            cached = self._cache_get(self._cache_key(cm, system, user, json_schema))
+            if cached is None:
+                continue
             try:
                 data = schema.model_validate_json(cached)
-                with self._lock:
-                    self.stats.cache_hits += 1
-                self._trace(label, system, user, cached, cached=True)
-                return data
             except ValidationError:
-                pass  # схема изменилась — запрашиваем заново
+                continue  # схема изменилась — этот ответ не годится
+            with self._lock:
+                self.stats.cache_hits += 1
+                self.stats.models_used[cm] = self.stats.models_used.get(cm, 0) + 1
+            self._trace(label, system, user, cached, cached=True, model=cm)
+            return data
 
         prompt = user
         last_error: Exception | None = None
         for attempt in range(2):  # вторая попытка — если ответ не прошёл схему
-            text = self._generate_with_retries(label, system, prompt, json_schema)
+            text, model = self._generate_with_retries(label, system, prompt, json_schema)
             try:
                 data = schema.model_validate_json(strip_json_fences(text))
             except ValidationError as e:
@@ -111,17 +119,36 @@ class LLMRunner:
                     "Верни ответ заново строго по схеме."
                 )
                 continue
-            self._cache_put(key, data.model_dump_json())
-            self._trace(label, system, prompt, text, cached=False, attempt=attempt)
+            # в кэш — под исходным запросом и моделью, которая фактически ответила
+            self._cache_put(self._cache_key(model, system, user, json_schema), data.model_dump_json())
+            self._trace(label, system, prompt, text, cached=False, attempt=attempt, model=model)
             return data
         raise LLMError(f"[{label}] модель дважды вернула ответ не по схеме: {_short(str(last_error))}")
 
     # ── внутреннее ───────────────────────────────────────────────────
 
-    def _generate_with_retries(self, label: str, system: str, user: str, schema: dict) -> str:
+    def _switch_to_fallback(self, failed_model: str) -> bool:
+        """Переход на следующую резервную модель (для всех последующих запросов прогона)."""
+        with self._lock:
+            if self.client.model != failed_model:
+                return True  # другой поток уже переключил
+            chain = [self._primary, *self.settings.fallback_models]
+            idx = chain.index(failed_model) if failed_model in chain else len(chain) - 1
+            if idx + 1 >= len(chain):
+                return False
+            self.client.model = chain[idx + 1]
+            note = f"{failed_model} перегружена у провайдера — переход на {self.client.model}"
+            self.stats.fallbacks.append(note)
+        self.log(note)
+        return True
+
+    def _generate_with_retries(self, label: str, system: str, user: str, schema: dict) -> tuple[str, str]:
         s = self.settings
-        for attempt in range(s.max_retries + 1):
+        attempt = 0
+        overloaded_in_row = 0
+        while True:
             self._limiter.wait()
+            model = self.client.model
             if hasattr(self.client, "current_label"):
                 self.client.current_label = label
             try:
@@ -135,27 +162,34 @@ class LLMRunner:
                 with self._lock:
                     self.stats.calls += 1
                     self.stats.retries += 1
+                overloaded_in_row = overloaded_in_row + 1 if e.overloaded else 0
+                if overloaded_in_row >= s.overload_switch_after and self._switch_to_fallback(model):
+                    overloaded_in_row = 0
+                    attempt = 0
+                    continue
                 if attempt >= s.max_retries:
                     raise LLMError(f"[{label}] не удалось получить ответ после {attempt + 1} попыток: {e}") from e
                 delay = e.retry_after or min(60.0, 2.0 * (2 ** attempt))
                 delay += random.uniform(0, 1.5)
                 self.log(f"[{label}] {e} — повтор через {delay:.0f} с")
                 time.sleep(delay)
+                attempt += 1
                 continue
             with self._lock:
                 self.stats.calls += 1
                 self.stats.tokens_in += raw.tokens_in
                 self.stats.tokens_out += raw.tokens_out
-            return raw.text
+                self.stats.models_used[model] = self.stats.models_used.get(model, 0) + 1
+            return raw.text, model
         raise LLMError(f"[{label}] не удалось получить ответ")  # pragma: no cover
 
-    def _cache_key(self, system: str, user: str, schema: dict) -> str:
+    def _cache_key(self, model: str, system: str, user: str, schema: dict) -> str:
         s = self.settings
         payload = json.dumps(
             {
                 "v": CACHE_VERSION,
                 "provider": self.client.provider,
-                "model": self.client.model,
+                "model": model,
                 "temperature": s.temperature,
                 "thinking": s.thinking,
                 "system": system,
@@ -185,7 +219,8 @@ class LLMRunner:
         tmp.write_text(value, encoding="utf-8")
         tmp.replace(p)
 
-    def _trace(self, label: str, system: str, user: str, response: str, *, cached: bool, attempt: int = 0) -> None:
+    def _trace(self, label: str, system: str, user: str, response: str, *, cached: bool,
+               attempt: int = 0, model: str = "") -> None:
         if not self.trace_dir:
             return
         with self._lock:
@@ -194,7 +229,7 @@ class LLMRunner:
         safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in label)[:60]
         (self.trace_dir / f"{seq:03d}-{safe}.json").write_text(
             json.dumps(
-                {"label": label, "cached": cached, "attempt": attempt, "system": system,
+                {"label": label, "model": model, "cached": cached, "attempt": attempt, "system": system,
                  "user": user, "response": _try_json(response)},
                 ensure_ascii=False, indent=2,
             ),
