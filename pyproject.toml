@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reqcheck"
-version = "1.0.0"
+version = "1.0.1"
 description = "ИИ-агент статической проверки документов с требованиями по ISO/IEC/IEEE 29148 и IEEE 830"
 readme = "README.md"
 requires-python = ">=3.11"
