@@ -36,7 +36,7 @@
 | Переключения модели | {{ p.model_switches | join("; ") | cell }} |
 {% endif %}
 | Версия агента | `{{ p.agent_version | cell }}` |
-| Вызовов модели | {{ p.llm_calls }}{% if p.llm_cache_hits %} (ещё {{ p.llm_cache_hits }} ответов взято из кэша){% endif %} |
+| Вызовов модели | {{ p.llm_calls }}{% if p.llm_cache_hits %}; ответов из кэша: {{ p.llm_cache_hits }}{% endif %} |
 | Токены (вход / выход) | {{ "{:,}".format(p.tokens_in).replace(",", " ") }} / {{ "{:,}".format(p.tokens_out).replace(",", " ") }} |
 {% for k, v in p.params.items() if k not in ("provider", "model") %}
 | Параметр «{{ k }}» | {{ v | cell }} |
@@ -60,6 +60,16 @@
 {% for q in r.requirements %}
 | **{{ q.rid }}** | {{ (q.source_id or "—") | cell }} | {{ TYPE[q.type] }} | {{ q.summary | cell }} | «{{ q.quote | cell }}»{% if not q.quote_verified %} ⚠️ *цитата не подтверждена*{% endif %} | {{ q.location.label() | cell }} |
 {% endfor %}
+{% if r.non_requirements %}
+
+**Что агент не счёл требованиями** (фрагменты рассмотрены и сознательно исключены из нарезки; пустые шаблоны и незаполненные разделы оцениваются в разделе 4):
+
+| Место | Фрагмент | Причина |
+| :--- | :--- | :--- |
+{% for n in r.non_requirements %}
+| {{ n.location.label() | cell }} | {{ n.excerpt | cell }} | {{ n.reason | cell }} |
+{% endfor %}
+{% endif %}
 
 ## 3. Проверка каждого требования
 

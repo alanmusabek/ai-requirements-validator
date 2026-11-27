@@ -133,6 +133,14 @@ class Requirement(BaseModel):
     quote_match: float = 0.0  # 0..100, качество совпадения
 
 
+class NonRequirement(BaseModel):
+    """Фрагмент документа, который агент сознательно не счёл требованием."""
+
+    location: Location
+    excerpt: str
+    reason: str
+
+
 # ───────────────────────────── Замечания ─────────────────────────────
 
 
@@ -261,6 +269,7 @@ class RunPassport(BaseModel):
 class Report(BaseModel):
     passport: RunPassport
     requirements: list[Requirement] = Field(default_factory=list)
+    non_requirements: list[NonRequirement] = Field(default_factory=list)
     assessments: list[CriterionAssessment] = Field(default_factory=list)
     findings: list[Finding] = Field(default_factory=list)
     set_assessments: list[SetAssessment] = Field(default_factory=list)

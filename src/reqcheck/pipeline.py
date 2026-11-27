@@ -39,7 +39,11 @@ Stage = tuple[str, Callable[[RunContext], None]]
 
 def default_stages() -> list[Stage]:
     """Этапы подключаются по мере реализации."""
-    return []
+    from reqcheck.stages.extract import extract_stage
+
+    return [
+        ("нарезка требований", extract_stage),
+    ]
 
 
 def _now() -> datetime:
