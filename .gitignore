@@ -26,3 +26,6 @@ runs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Черновые и запасные отчёты локальных прогонов
+reports-*/
