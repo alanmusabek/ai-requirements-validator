@@ -289,3 +289,15 @@
 - 🔴 **Критично.** {{ catalog.severity_guidance["critical"] | trim }}
 - 🟠 **Существенно.** {{ catalog.severity_guidance["major"] | trim }}
 - 🟡 **Незначительно.** {{ catalog.severity_guidance["minor"] | trim }}
+{% if r.rejected %}
+
+**Самоконтроль: замечания, снятые при перепроверке** ({{ r.rejected | length }}). Независимая перепроверка
+отклонила эти замечания как неподтверждённые текстом или объединила их с другими (дубли). Они не входят
+в подсчёты и вердикт.
+
+| Замечание | Критерий | Решение | Причина |
+| :--- | :--- | :--- | :--- |
+{% for x in r.rejected %}
+| {{ x.title | cell }}{% if x.requirement_ids %} ({{ x.requirement_ids[:4] | join(", ") }}){% endif %} | {{ catalog.name(x.criterion) }} | {% if x.decision == "duplicate" %}объединено с {{ x.duplicate_of }}{% else %}снято{% endif %} | {{ x.reason | cell }} |
+{% endfor %}
+{% endif %}

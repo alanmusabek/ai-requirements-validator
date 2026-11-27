@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 
 from reqcheck.models import BlockKind, CriterionAssessment, Finding, ReqType, Requirement, Severity, Verdict
@@ -80,3 +81,127 @@ def compound_findings_stage(ctx) -> None:
             a.note = a.note or "часть составного пункта"
             a.finding_ids.append(f.fid)
     ctx.log(f"Составные пункты: {n}")
+
+
+# ───────────────────────── Структура документа ─────────────────────────
+
+_CHOICE = re.compile(r"^\s*да\s*/\s*нет(\s*/\s*не требуется)?\s*$", re.IGNORECASE)
+
+
+def _section_name(path: list[str], doc_name: str) -> str:
+    p = [x for x in path if x != doc_name] or path
+    return " › ".join(p) if p else "документ"
+
+
+def find_checklists(doc) -> list[dict]:
+    """Таблицы-чек-листы с неотмеченными вариантами «Да / Нет» (шаблон ревью без ответов)."""
+    by_section: dict[tuple, list] = defaultdict(list)  # таблица, разорванная переносом страницы PDF, — одна
+    for b in doc.blocks:
+        is_row = b.kind == BlockKind.table_row
+        # при переносе таблицы на новую страницу PDF первая строка продолжения распознаётся как шапка
+        is_split_header = b.kind == BlockKind.table_header and any(_CHOICE.match(c or "") for c in (b.cells or []))
+        if b.table_id and (is_row or is_split_header):
+            by_section[tuple(b.section_path)].append(b)
+    out = []
+    for tid, rows in by_section.items():
+        unanswered = [r for r in rows if any(_CHOICE.match(c or "") for c in (r.cells or []))]
+        if rows and len(unanswered) >= max(2, len(rows) // 2):
+            out.append({
+                "table_id": tid,
+                "rows": rows,
+                "items": [(r.cells or [""])[0] for r in rows if (r.cells or [""])[0].strip()],
+                "unanswered": len(unanswered),
+            })
+    return out
+
+
+def document_structure_stage(ctx) -> None:
+    """Пустые разделы, заглушки, незаполненные таблицы и чек-листы — без модели, по структуре документа."""
+    from reqcheck.ingest.markdown import clean_inline
+    from reqcheck.stages.lint import lint_text
+
+    doc = ctx.doc
+    found: list[Finding] = []
+
+    def add(criterion, severity, title, block, explanation, recommendation, quote=None):
+        q = quote or clean_inline(block.text)
+        m, loc = ctx.locator.locate(q, hint_line=block.line_start)
+        found.append(Finding(
+            fid=temp_fid(), scope="set", criterion=criterion, severity=severity, title=title,
+            quote=q, location=loc if m.found else ctx.locator.location(block.line_start, block.line_end),
+            requirement_ids=[], explanation=explanation, recommendation=recommendation, question="",
+            origin="structure", quote_verified=m.found,
+        ))
+
+    # 1. Заглушки вместо содержимого раздела
+    for b in doc.blocks:
+        if b.kind != BlockKind.paragraph:
+            continue
+        text = clean_inline(b.text)
+        if len(text) <= 80 and any(h.category == "незавершённость" for h in lint_text(text)):
+            sec = _section_name(b.section_path, doc.name)
+            add("set_complete", Severity.major, f"Раздел «{b.section_path[-1] if b.section_path else sec}» "
+                f"не заполнен: вместо содержания заглушка", b,
+                f"В разделе «{sec}» вместо требований стоит заглушка «{text}». Раздел обязателен по структуре "
+                "документа; пока он не заполнен, документ нельзя считать полным.",
+                "Заполнить раздел содержательно или явно указать, что он не требуется, с обоснованием.")
+
+    # 2. Заголовки без содержимого (пустые разделы)
+    heads = [b for b in doc.blocks if b.kind == BlockKind.heading]
+    for i, h in enumerate(heads):
+        nxt = heads[i + 1] if i + 1 < len(heads) else None
+        if nxt is not None and (nxt.heading_level or 9) > (h.heading_level or 9):
+            continue  # у раздела есть подразделы
+        end = nxt.line_start - 1 if nxt else len(doc.lines)
+        content = [b for b in doc.blocks_in_lines(h.line_end + 1, end) if b.kind != BlockKind.heading]
+        if not content and (h.heading_level or 1) > 1:
+            add("set_complete", Severity.major, f"Раздел «{h.text}» пуст", h,
+                f"Под заголовком «{h.text}» нет содержимого.", "Заполнить раздел или удалить его.", quote=h.text)
+
+    # 3. Таблицы, все строки данных которых пусты (например, блок согласования)
+    by_table: dict[str, list] = defaultdict(list)
+    headers: dict[str, object] = {}
+    for b in doc.blocks:
+        if b.table_id and b.kind == BlockKind.table_row:
+            by_table[b.table_id].append(b)
+        elif b.table_id and b.kind == BlockKind.table_header:
+            headers[b.table_id] = b
+    for tid in list(headers):
+        by_table.setdefault(tid, [])
+    for tid, rows in by_table.items():
+        if all(not any((c or "").strip() for c in (r.cells or [])) for r in rows):
+            hdr = headers.get(tid) or rows[0]
+            sec = _section_name(hdr.section_path, doc.name)
+            cols = ", ".join(c for c in (getattr(hdr, "cells", None) or []) if c)
+            add("set_feasible", Severity.major, f"Таблица в разделе «{sec}» не заполнена", hdr,
+                f"Таблица{f' ({cols})' if cols else ''} в разделе «{sec}» содержит только пустые строки.",
+                "Заполнить таблицу (ответственные, согласования) до передачи документа в разработку.",
+                quote=" | ".join(c for c in (getattr(hdr, "cells", None) or []) if c) or None)
+
+    # 4. Чек-листы с неотмеченными вариантами ответа
+    checklists = find_checklists(doc)
+    ctx.data["checklists"] = checklists
+    for cl in checklists:
+        first = cl["rows"][0]
+        sec = _section_name(first.section_path, doc.name)
+        add("set_validatable", Severity.major,
+            f"Чек-лист «{sec}» не заполнен: {plural(cl['unanswered'], 'пункт', 'пункта', 'пунктов')} без отметок",
+            first,
+            f"В таблице раздела «{sec}» у {cl['unanswered']} из {len(cl['rows'])} пунктов оставлены варианты ответа "
+            "шаблона («Да / Нет») без выбора. Документ формально не прошёл ревью по этому чек-листу.",
+            "Провести ревью и проставить отметки по каждому пункту с примечаниями.",
+            quote=clean_inline(first.cells[0]) if first.cells else None)
+
+    ctx.report.findings.extend(found)
+    ctx.log(f"Структура документа: замечаний — {len(found)}, чек-листов найдено — {len(checklists)}")
+
+
+def plural(n: int, one: str, few: str, many: str) -> str:
+    """Число с существительным в правильной форме: 1 пункт, 3 пункта, 14 пунктов."""
+    if n % 10 == 1 and n % 100 != 11:
+        w = one
+    elif 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        w = few
+    else:
+        w = many
+    return f"{n} {w}"

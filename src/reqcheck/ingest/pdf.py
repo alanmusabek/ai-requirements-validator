@@ -23,7 +23,8 @@ def pdf_to_markdown(path: Path) -> tuple[list[str], list[int | None], int]:
         meta = chunk.get("metadata", {}) if isinstance(chunk, dict) else {}
         page_no = meta.get("page_number") or meta.get("page") or idx
         text = chunk["text"] if isinstance(chunk, dict) else str(chunk)
-        page_lines = normalize_lines(text)
+        # мягкий перенос (U+00AD) в извлечённом тексте обычно стоит на месте дефиса — делаем его видимым
+        page_lines = normalize_lines(text.replace("­", "-"))
         # убираем пустые строки на стыке страниц, чтобы не плодить разрывы
         while page_lines and not page_lines[-1].strip():
             page_lines.pop()

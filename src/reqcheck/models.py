@@ -181,6 +181,17 @@ class Finding(BaseModel):
     confidence: float | None = None
 
 
+class RejectedFinding(BaseModel):
+    """Замечание, снятое верификатором (для прозрачности отчёта)."""
+
+    title: str
+    criterion: str
+    requirement_ids: list[str] = Field(default_factory=list)
+    decision: str  # drop | duplicate
+    reason: str
+    duplicate_of: str | None = None
+
+
 class CriterionAssessment(BaseModel):
     """Вердикт по одному критерию для одного требования."""
 
@@ -275,6 +286,7 @@ class Report(BaseModel):
     set_assessments: list[SetAssessment] = Field(default_factory=list)
     checklist: list[ChecklistAnswer] = Field(default_factory=list)
     traceability: list[TraceRow] = Field(default_factory=list)
+    rejected: list[RejectedFinding] = Field(default_factory=list)
     conclusion: Conclusion | None = None
     document_pages: int | None = None
     document_lines: int = 0
