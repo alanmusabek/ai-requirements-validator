@@ -1,0 +1,23 @@
+# Проверенные версии зависимостей (Python 3.11–3.12).
+# Установка: pip install -r requirements.txt && pip install -e . --no-deps
+# или просто: pip install -e .   (зависимости из pyproject.toml)
+pydantic==2.14.4
+Jinja2==3.1.6
+typer==0.29.3
+rich==15.0.0
+python-dotenv==1.2.4
+PyYAML==6.0.4
+RapidFuzz==3.14.6
+markdown-it-py==4.3.0
+pymupdf==2.2
+pymupdf4llm==2.2
+python-docx==1.2.0
+markdownify==1.2.4
+beautifulsoup4==4.15.0
+google-genai==3.6.1
+# необязательные провайдеры
+openai==3.60.0
+anthropic==2.14.0
+# разработка и тесты
+pytest==9.2.0
+ruff==0.17.6

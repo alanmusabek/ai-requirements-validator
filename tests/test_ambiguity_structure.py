@@ -72,3 +72,18 @@ def test_ambiguity_and_compound(tmp_path, example_md):
     # в каждой паре (требование, критерий) — ровно одна оценка
     keys = [(x.requirement_id, x.criterion) for x in rep.assessments]
     assert len(keys) == len(set(keys))
+
+
+def test_structure_checks_on_second_document():
+    """Проверки структуры не подогнаны под один документ: заглушка в ячейке и неполная таблица согласования."""
+    from pathlib import Path
+
+    from reqcheck.stages.structure import document_structure_stage
+
+    doc = Path(__file__).resolve().parents[1] / "eval" / "docs" / "autopay.md"
+    s = Settings(provider="fake", model="fake-model", rpm=0)
+    rep = run(doc, s, trace=False, stages=[("s", document_structure_stage)])
+    titles = [f.title for f in rep.findings]
+    assert any("TBD" in t for t in titles)
+    assert any("«Архитектор», «Информационная безопасность»" in t for t in titles)
+    assert not any("Чек-лист" in t for t in titles)  # чек-листа в этом документе нет

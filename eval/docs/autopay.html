@@ -1,0 +1,176 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>autopay</title><style>
+* { font-family: sans-serif; }
+body { font-size: 10pt; line-height: 1.35; }
+h1 { font-size: 18pt; } h2 { font-size: 14pt; } h3 { font-size: 12pt; } h4 { font-size: 11pt; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #888; padding: 3px; font-size: 8.5pt; vertical-align: top; }
+pre, code { font-family: sans-serif; font-size: 8.5pt; }
+</style></head><body><h1>Спецификация требований: автоплатёж за мобильную связь</h1>
+<p>Версия 0.3 от 14.10.2026. Статус: черновик для ревью.</p>
+<h2>1. Назначение</h2>
+<p>Клиент мобильного банка подключает автоплатёж за мобильную связь, чтобы баланс телефона пополнялся автоматически и не требовалось вручную оплачивать связь каждый месяц.</p>
+<p><strong>БТ-1.</strong> Доля клиентов, оплачивающих связь через автоплатёж, должна вырасти.</p>
+<h2>2. Термины</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Термин</th>
+<th style="text-align:left">Определение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Автоплатёж</td>
+<td style="text-align:left">Регулярное списание с карты клиента в пользу оператора связи по заданному графику</td>
+</tr>
+<tr>
+<td style="text-align:left">Дата списания</td>
+<td style="text-align:left">День месяца, выбранный клиентом для списания</td>
+</tr>
+<tr>
+<td style="text-align:left">Оператор</td>
+<td style="text-align:left">Оператор мобильной связи из справочника банка</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Функциональные требования</h2>
+<p><strong>ФТ-01.</strong> Клиент создаёт автоплатёж в разделе «Платежи → Мобильная связь», указав номер телефона, оператора, карту списания, сумму и дату списания.</p>
+<p><strong>ФТ-02.</strong> Сумма одного списания — от 100 до 50 000 ₸.</p>
+<p><strong>ФТ-03.</strong> Списание выполняется ежемесячно в дату списания в 09:00.</p>
+<p><strong>ФТ-04.</strong> При недостатке средств на карте платёж повторяется на следующий день, но не более двух раз.</p>
+<p><strong>ФТ-05.</strong> Система должна быстро уведомлять клиента о результате каждого списания.</p>
+<p><strong>ФТ-06.</strong> Клиент может приостановить, возобновить и удалить подписку, а также изменить сумму и дату.</p>
+<p><strong>ФТ-07.</strong> Для создания автоплатежа подтверждение одноразовым кодом не требуется.</p>
+<h2>4. Бизнес-правила</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">ID</th>
+<th style="text-align:left">Правило</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">БП-1</td>
+<td style="text-align:left">У одного номера телефона может быть только один активный автоплатёж.</td>
+</tr>
+<tr>
+<td style="text-align:left">БП-2</td>
+<td style="text-align:left">Минимальная сумма регулярного платежа — 50 ₸.</td>
+</tr>
+<tr>
+<td style="text-align:left">БП-3</td>
+<td style="text-align:left">Лимиты по операторам — TBD.</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Нефункциональные требования</h2>
+<p><strong>НФТ-01.</strong> Сервис автоплатежей должен быть надёжным и доступным.</p>
+<p><strong>НФТ-02.</strong> Время ответа API создания автоплатежа — не более 2 секунд.</p>
+<p><strong>НФТ-03.</strong> Все операции журналируются; номер карты в журнале маскируется (видны первые 6 и последние 4 цифры).</p>
+<h2>6. Интеграция</h2>
+<h3>6.1. Метод создания автоплатежа</h3>
+<p><code>POST /v1/autopay</code></p>
+<p>Тело запроса (JSON):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Поле</th>
+<th style="text-align:left">Тип</th>
+<th style="text-align:left">Обязательное</th>
+<th style="text-align:left">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">phone</td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">да</td>
+<td style="text-align:left">Номер телефона</td>
+</tr>
+<tr>
+<td style="text-align:left">operatorId</td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">да</td>
+<td style="text-align:left">Идентификатор оператора</td>
+</tr>
+<tr>
+<td style="text-align:left">cardId</td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">да</td>
+<td style="text-align:left">Идентификатор карты</td>
+</tr>
+<tr>
+<td style="text-align:left">amount</td>
+<td style="text-align:left">number</td>
+<td style="text-align:left">да</td>
+<td style="text-align:left">Сумма, от 100 до 100 000</td>
+</tr>
+<tr>
+<td style="text-align:left">day</td>
+<td style="text-align:left">integer</td>
+<td style="text-align:left">да</td>
+<td style="text-align:left">День месяца, 1–31</td>
+</tr>
+</tbody>
+</table>
+<p>Ответы:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Код</th>
+<th style="text-align:left">Когда</th>
+<th style="text-align:left">Тело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">200</td>
+<td style="text-align:left">Автоплатёж создан</td>
+<td style="text-align:left"><code>{&quot;id&quot;: &quot;...&quot;, &quot;status&quot;: &quot;ACTIVE&quot;}</code></td>
+</tr>
+<tr>
+<td style="text-align:left">400</td>
+<td style="text-align:left">Ошибка в параметрах</td>
+<td style="text-align:left"><code>{&quot;error&quot;: &quot;...&quot;}</code></td>
+</tr>
+<tr>
+<td style="text-align:left">409</td>
+<td style="text-align:left">Для номера уже есть активный автоплатёж</td>
+<td style="text-align:left"><code>{&quot;error&quot;: &quot;...&quot;}</code></td>
+</tr>
+</tbody>
+</table>
+<h2>7. Критерии приёмки</h2>
+<ol>
+<li><strong>Дано</strong> карта с балансом 10 000 ₸ и автоплатёж на 3 000 ₸ на 5-е число. <strong>Когда</strong> наступает 5-е число 09:00. <strong>Тогда</strong> с карты списано 3 000 ₸, клиенту отправлено уведомление об успешном списании.</li>
+<li><strong>Дано</strong> карта с балансом 500 ₸ и автоплатёж на 3 000 ₸. <strong>Когда</strong> наступает дата списания. <strong>Тогда</strong> списание не выполнено, повторная попытка выполняется через 1 час.</li>
+</ol>
+<h2>8. Согласование</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Роль</th>
+<th style="text-align:left">ФИО</th>
+<th style="text-align:left">Дата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Владелец продукта</td>
+<td style="text-align:left">Иванова А.</td>
+<td style="text-align:left">15.10.2026</td>
+</tr>
+<tr>
+<td style="text-align:left">Архитектор</td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Информационная безопасность</td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+</body></html>

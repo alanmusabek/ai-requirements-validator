@@ -169,14 +169,44 @@ def document_structure_stage(ctx) -> None:
     for tid in list(headers):
         by_table.setdefault(tid, [])
     for tid, rows in by_table.items():
+        hdr = headers.get(tid) or (rows[0] if rows else None)
+        if hdr is None:
+            continue
+        sec = _section_name(hdr.section_path, doc.name)
+        hdr_cells = [c for c in (getattr(hdr, "cells", None) or []) if c]
         if all(not any((c or "").strip() for c in (r.cells or [])) for r in rows):
-            hdr = headers.get(tid) or rows[0]
-            sec = _section_name(hdr.section_path, doc.name)
-            cols = ", ".join(c for c in (getattr(hdr, "cells", None) or []) if c)
             add("set_feasible", Severity.major, f"Таблица в разделе «{sec}» не заполнена", hdr,
-                f"Таблица{f' ({cols})' if cols else ''} в разделе «{sec}» содержит только пустые строки.",
+                f"Таблица{f' ({chr(44).join(hdr_cells)})' if hdr_cells else ''} в разделе «{sec}» "
+                "содержит только пустые строки.",
                 "Заполнить таблицу (ответственные, согласования) до передачи документа в разработку.",
-                quote=" | ".join(c for c in (getattr(hdr, "cells", None) or []) if c) or None)
+                quote=" | ".join(hdr_cells) or None)
+            continue
+        # строки, где заполнен только первый столбец (например, роль без ФИО и даты согласования)
+        width = max((len(r.cells or []) for r in rows), default=0)
+        stubs = [r for r in rows if width >= 3 and r.cells and r.cells[0].strip()
+                 and not any((c or "").strip() for c in r.cells[1:])]
+        if stubs:
+            names = ", ".join(f"«{clean_inline(r.cells[0])}»" for r in stubs)
+            add("set_feasible", Severity.major,
+                f"Таблица в разделе «{sec}» заполнена не полностью: пустые строки {names}", stubs[0],
+                f"В таблице{f' ({chr(44).join(hdr_cells)})' if hdr_cells else ''} раздела «{sec}» для строк "
+                f"{names} заполнен только первый столбец, остальные данные отсутствуют.",
+                "Заполнить недостающие данные (ответственные лица, даты, согласования).",
+                quote=clean_inline(stubs[0].cells[0]))
+
+    # 3б. Заглушки в ячейках таблиц (TBD, «уточняется» и т. п.)
+    for b in doc.blocks:
+        if b.kind != BlockKind.table_row:
+            continue
+        for c in b.cells or []:
+            cell = clean_inline(c)
+            if cell and len(cell) <= 120 and any(h.category == "незавершённость" for h in lint_text(cell)):
+                sec = _section_name(b.section_path, doc.name)
+                add("set_complete", Severity.major, f"В разделе «{sec}» вместо содержания заглушка: «{cell}»", b,
+                    f"Ячейка таблицы раздела «{sec}» содержит заглушку «{cell}»: значение не определено, "
+                    "реализовать и проверить это правило нельзя.",
+                    "Заполнить значение или указать срок и ответственного за его определение.", quote=cell)
+                break
 
     # 4. Чек-листы с неотмеченными вариантами ответа
     checklists = find_checklists(doc)
