@@ -1,36 +1,46 @@
-# Отчёт о проверке документа кейса
+# Отчёты о проверке документа кейса
 
-Файлы в этой папке сформированы агентом `reqcheck` автоматически в результате прогона и не
-редактировались вручную:
+Все файлы в этой папке сформированы агентом `reqcheck` автоматически в результате прогонов и не
+редактировались вручную. HTML-версии отрисованы из JSON встроенным рендером агента
+(`reqcheck.report.render_html`) без обращения к модели.
+
+## Основной отчёт — по выданному документу `requirements.md`
 
 | Файл | Что это |
 | :--- | :--- |
-| [requirements-report.md](requirements-report.md) | Отчёт (Markdown) — сформирован агентом |
-| [requirements-report.json](requirements-report.json) | Те же данные в машиночитаемом виде — сформированы агентом |
-| [requirements-report.html](requirements-report.html) | HTML-версия того же отчёта, отрисованная из JSON встроенным рендером агента (`reqcheck.report.render_html`), без обращения к модели |
+| [requirements-report.md](requirements-report.md) | Отчёт (Markdown) |
+| [requirements-report.json](requirements-report.json) | Те же данные в машиночитаемом виде |
+| [requirements-report.html](requirements-report.html) | HTML-версия отчёта |
 
-## Параметры прогона
-
-- Документ: `requirements.pdf` из репозитория кейса (BCC-HUB/ai-requirements-validator-task),
-  SHA-256 `a5b253e5bb4cd85af98febc8fc8cc6cbee58998f9a19d498c44e149270903330`.
-- Версия агента: тег `v1.0.0`.
-- Модель: `gemini-3.5-flash-lite` (бесплатный тариф Google AI Studio), 16 запросов, около 4 минут.
+- Документ: `examples/requirements.md` — копия `docs/requirements.md` из репозитория кейса
+  (BCC-HUB/ai-requirements-validator-task); номера строк в отчёте совпадают с исходным файлом.
+- Версия агента: тег `v1.0.1`.
 - Команда:
 
 ```powershell
-reqcheck requirements.pdf reports\requirements-report.md --model gemini-3.5-flash-lite
+reqcheck examples/requirements.md reports/requirements-report.md --model gemini-3.8-flash
 ```
 
-Модель по умолчанию — `gemini-3.8-flash`. В вечер прогона она и `gemini-3.7-flash` были перегружены
-у Google (ответ 503), а затем исчерпали дневную квоту бесплатного тарифа, поэтому отчёт сформирован
-моделью `gemini-3.5-flash-lite` — она указана в паспорте отчёта.
+- Модели: настроена `gemini-3.8-flash`. В момент прогона `gemini-3.8-flash` и `gemini-3.7-flash` были
+  перегружены у Google (ответ 503), поэтому агент перешёл по цепочке резервных моделей; ответы дали
+  `gemini-3.6-flash` (2 запроса) и `gemini-3.5-flash-lite` (12 запросов) — это указано в паспорте отчёта.
+  Резервные модели для этого прогона: `GEMINI_FALLBACK_MODELS=gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash-lite`.
+- Качество по эталонной разметке ([eval/golden/requirements.golden.yaml](../eval/golden/requirements.golden.yaml)):
+  найдены все 6 критичных эталонных дефектов; нарезка покрывает все 20 обязательных мест;
+  все 57 цитат найдены в тексте документа.
 
-## Качество
+## Дополнительно — тот же документ в формате PDF
 
-По эталонной экспертной разметке ([eval/golden/requirements.golden.yaml](../eval/golden/requirements.golden.yaml),
-50 дефектов): найдено около 80% эталонных дефектов, все 6 критичных, все 6 помечены как критичные;
-нарезка покрывает все 20 обязательных мест, все 64 цитаты найдены в тексте документа.
+[from-pdf/](from-pdf/) — отчёт по `examples/requirements.pdf` (PDF, собранный из того же `requirements.md`,
+вход по ТЗ — PDF), версия `v1.0.0`, модель `gemini-3.5-flash-lite`:
 
 ```powershell
-python eval\run_eval.py reports\requirements-report.json --doc examples\requirements.pdf
+reqcheck examples/requirements.pdf reports/from-pdf/requirements-report.md --model gemini-3.5-flash-lite
+```
+
+## Оценка по эталону
+
+```powershell
+python eval\run_eval.py reports\requirements-report.json --doc examples\requirements.md
+python eval\run_eval.py reports\from-pdf\requirements-report.json --doc examples\requirements.pdf
 ```

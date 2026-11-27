@@ -1,0 +1,3029 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Отчёт о проверке требований — Уведомление о расходах по карте</title><style>:root { --fg: #1d2330; --muted: #5b6475; --line: #d9dee7; --bg: #ffffff; --soft: #f5f7fa; --accent: #0b5cad; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6e9ef; --muted: #a3abba; --line: #343b48; --bg: #14181f; --soft: #1b2029; --accent: #6aa9ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.report { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 16px; }
+h2 { font-size: 21px; margin: 40px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 28px 0 10px; }
+h4 { font-size: 15px; margin: 24px 0 8px; }
+a { color: var(--accent); }
+blockquote { margin: 10px 0; padding: 8px 14px; background: var(--soft); border-left: 3px solid var(--accent); }
+blockquote p { margin: 4px 0; }
+code { font: 13px/1.4 ui-monospace, Consolas, monospace; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 13.5px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+th { background: var(--soft); font-weight: 600; }
+td[style*="center"], th[style*="center"] { text-align: center; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+em { color: var(--muted); }
+</style></head><body><main class="report"><h1>Отчёт о проверке требований: Уведомление о расходах по карте</h1>
+<blockquote>
+<p><strong>Вердикт:</strong> Нельзя начинать разработку и тестирование до исправления критичных дефектов.
+Требований: <strong>64</strong> · замечаний: <strong>41</strong> (🔴 5 · 🟠 24 · 🟡 12).</p>
+</blockquote>
+<p><em>Отчёт сформирован автоматически агентом <code>reqcheck</code> в результате прогона. Все замечания привязаны к месту в документе и подтверждены дословной цитатой.</em></p>
+<h2>Содержание</h2>
+<ol>
+<li><a href="#1-%D0%BF%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82-%D0%BF%D1%80%D0%BE%D0%B3%D0%BE%D0%BD%D0%B0">Паспорт прогона</a></li>
+<li><a href="#2-%D0%BA%D0%B0%D0%BA-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82-%D0%BD%D0%B0%D1%80%D0%B5%D0%B7%D0%B0%D0%BB-%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">Как агент нарезал требования</a></li>
+<li><a href="#3-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%BA%D0%B0%D0%B6%D0%B4%D0%BE%D0%B3%D0%BE-%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">Проверка каждого требования</a></li>
+<li><a href="#4-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%B2%D1%81%D0%B5%D0%B3%D0%BE-%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%D0%B0-%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9">Проверка всего набора требований</a></li>
+<li><a href="#5-%D1%81%D0%B2%D0%BE%D0%B4%D0%BA%D0%B0">Сводка</a></li>
+<li><a href="#6-%D0%B8%D1%82%D0%BE%D0%B3">Итог</a></li>
+<li><a href="#7-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8">Приложение. Методика проверки</a></li>
+</ol>
+<h2>1. Паспорт прогона</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Параметр</th>
+<th style="text-align:left">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Название документа</td>
+<td style="text-align:left">Уведомление о расходах по карте</td>
+</tr>
+<tr>
+<td style="text-align:left">Файл</td>
+<td style="text-align:left"><code>requirements.pdf</code> (PDF, страниц: 5, строк текста: 230)</td>
+</tr>
+<tr>
+<td style="text-align:left">Контрольная сумма SHA-256</td>
+<td style="text-align:left"><code>a5b253e5bb4cd85af98febc8fc8cc6cbee58998f9a19d498c44e149270903330</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Дата и время прогона</td>
+<td style="text-align:left">27.11.2026 21:20:55 Кызылорда (зима)</td>
+</tr>
+<tr>
+<td style="text-align:left">Длительность</td>
+<td style="text-align:left">239 с</td>
+</tr>
+<tr>
+<td style="text-align:left">Модель</td>
+<td style="text-align:left">gemini-3.5-flash-lite (провайдер: gemini)</td>
+</tr>
+<tr>
+<td style="text-align:left">Версия агента</td>
+<td style="text-align:left"><code>1.0.0 · v1.0.0</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Вызовов модели</td>
+<td style="text-align:left">16</td>
+</tr>
+<tr>
+<td style="text-align:left">Токены (вход / выход)</td>
+<td style="text-align:left">134 757 / 116 913</td>
+</tr>
+<tr>
+<td style="text-align:left">Параметр «fallback_models»</td>
+<td style="text-align:left">gemini-3.1-flash-lite</td>
+</tr>
+<tr>
+<td style="text-align:left">Параметр «temperature»</td>
+<td style="text-align:left">по умолчанию провайдера</td>
+</tr>
+<tr>
+<td style="text-align:left">Параметр «thinking»</td>
+<td style="text-align:left">high</td>
+</tr>
+<tr>
+<td style="text-align:left">Параметр «rpm»</td>
+<td style="text-align:left">5</td>
+</tr>
+<tr>
+<td style="text-align:left">Параметр «concurrency»</td>
+<td style="text-align:left">2</td>
+</tr>
+<tr>
+<td style="text-align:left">Параметр «cache»</td>
+<td style="text-align:left">вкл</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Как читать ссылки на место.</strong> «Раздел › Подраздел, строка N» — путь по заголовкам документа и номер строки текста, извлечённого из PDF; дополнительно указан номер страницы PDF. Номера строк соответствуют тексту, который агент получил на вход.</p>
+<h2>2. Как агент нарезал требования</h2>
+<p>Агент выделил <strong>64</strong> атомарных требований. Если в документе у требования не было номера, агент присвоил свой и сохранил цитату. Составные пункты разделены на части (например, «Ф-2.1», «Ф-2.2»).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">ID в отчёте</th>
+<th style="text-align:left">ID в документе</th>
+<th style="text-align:left">Тип</th>
+<th style="text-align:left">Краткая формулировка</th>
+<th style="text-align:left">Цитата из документа</th>
+<th style="text-align:left">Место</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>R-01</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Бизнес-цель</td>
+<td style="text-align:left">Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.</td>
+<td style="text-align:left">«Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Цели, стр. 1, строка 23</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-02</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Процесс / архитектура</td>
+<td style="text-align:left">Мобильное приложение взаимодействует с сервисом настроек. Карточный процессинг связан с учётом расходов и сервисом push.</td>
+<td style="text-align:left">«Мобильное приложение → сервис настроек. Карточный процессинг → учёт расходов → сервис push.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Архитектура решения, стр. 1, строка 27</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-03</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Интерфейс (UI)</td>
+<td style="text-align:left">Путь к экрану: Карты → Расходы → Уведомления.</td>
+<td style="text-align:left">«Карты → Расходы → Уведомления.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Дизайн процесса UI, стр. 1, строка 31</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-04</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Интерфейс (UI)</td>
+<td style="text-align:left">На экране видны переключатель, поле «Порог, ₸», сумма за месяц и кнопка «Сохранить».</td>
+<td style="text-align:left">«На экране видны переключатель, поле «Порог, ₸», сумма за месяц и кнопка «Сохранить».»</td>
+<td style="text-align:left">Часть A. Новый функционал › Дизайн процесса UI, стр. 1, строка 31</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-05</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Интерфейс (UI)</td>
+<td style="text-align:left">При ошибке ввода сообщение появляется под полем.</td>
+<td style="text-align:left">«При ошибке ввода сообщение появляется под полем.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Дизайн процесса UI, стр. 1, строка 31</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-06</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Процесс / архитектура</td>
+<td style="text-align:left">Проведение покупки, пересчёт расходов, проверка порога, при достижении отправка push, завершение.</td>
+<td style="text-align:left">«Проведение покупки → пересчёт расходов → проверка порога → при достижении отправка push → завершение.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › BPMN схема процесса, стр. 1, строка 37</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-07</strong></td>
+<td style="text-align:left">Ф-1.1</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно.</td>
+<td style="text-align:left">«Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 41</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-08</strong></td>
+<td style="text-align:left">Ф-1.2</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">По умолчанию уведомление выключено.</td>
+<td style="text-align:left">«По умолчанию уведомление выключено.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 41</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-09</strong></td>
+<td style="text-align:left">Ф-2.1</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">Месяц определяется по дате совершения покупки в Алматы.</td>
+<td style="text-align:left">«Месяц определяется по дате совершения покупки в Алматы.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-10</strong></td>
+<td style="text-align:left">Ф-2.2</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">В расходы входят проведённые покупки.</td>
+<td style="text-align:left">«В расходы входят проведённые покупки.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-11</strong></td>
+<td style="text-align:left">Ф-2.3</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">Возврат уменьшает расходы месяца исходной покупки.</td>
+<td style="text-align:left">«Возврат уменьшает расходы месяца исходной покупки.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-12</strong></td>
+<td style="text-align:left">Ф-2.4</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">Переводы и снятие наличных исключаются.</td>
+<td style="text-align:left">«Переводы и снятие наличных исключаются.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-13</strong></td>
+<td style="text-align:left">Ф-3.1</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push.</td>
+<td style="text-align:left">«Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 45</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-14</strong></td>
+<td style="text-align:left">Ф-3.2</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">На карту приходится максимум один такой push за календарный месяц.</td>
+<td style="text-align:left">«На карту приходится максимум один такой push за календарный месяц.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 45</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-15</strong></td>
+<td style="text-align:left">Ф-4.1</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">При изменении порога накопленная сумма сохраняется.</td>
+<td style="text-align:left">«При изменении порога накопленная сумма сохраняется.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 2, строка 47</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-16</strong></td>
+<td style="text-align:left">Ф-4.2</td>
+<td style="text-align:left">Функциональное</td>
+<td style="text-align:left">Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.</td>
+<td style="text-align:left">«Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 2, строка 47</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-17</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Процесс / архитектура</td>
+<td style="text-align:left">Процессинг передает в сервис расходов информацию о проведенной покупке.</td>
+<td style="text-align:left">«Процессинг → сервис расходов: проведена покупка.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Sequence Diagram, стр. 2, строка 51</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-18</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Процесс / архитектура</td>
+<td style="text-align:left">Сервис расходов запрашивает у настроек порог карты.</td>
+<td style="text-align:left">«Сервис расходов → настройки: получить порог карты.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Sequence Diagram, стр. 2, строка 51</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-19</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Процесс / архитектура</td>
+<td style="text-align:left">Сервис расходов передает в push последние четыре цифры карты и сумму при достижении порога.</td>
+<td style="text-align:left">«Сервис расходов → push: передать последние четыре цифры карты и сумму при достижении порога.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Sequence Diagram, стр. 2, строка 51</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-20</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Нефункциональное</td>
+<td style="text-align:left">Сервис передаёт push на отправку в течение минуты после получения события.</td>
+<td style="text-align:left">«Сервис передаёт push на отправку в течение минуты после получения события.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Нефункциональные требования, стр. 2, строка 55</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-21</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Данные</td>
+<td style="text-align:left">Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.</td>
+<td style="text-align:left">«Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к данным, стр. 2, строка 59</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-22</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Интеграция</td>
+<td style="text-align:left">Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API».</td>
+<td style="text-align:left">«Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API».»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к интеграции, стр. 2, строка 63</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-23</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Интеграция</td>
+<td style="text-align:left">Повторная доставка одного события процессинга сохраняет исходный итог.</td>
+<td style="text-align:left">«Повторная доставка одного события процессинга сохраняет исходный итог.»</td>
+<td style="text-align:left">Часть A. Новый функционал › Требования к интеграции, стр. 2, строка 63</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-24</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Критерий приёмки</td>
+<td style="text-align:left">Расходы 48 500 ₸, порог 50 000 ₸ | Провести покупку на 1 500 ₸ | Итог 50 000 ₸ и один push</td>
+<td style="text-align:left">«|Расходы 48 500 ₸, порог 50 000 ₸|Провести покупку на 1 500 ₸|Итог 50 000 ₸ и один push|»</td>
+<td style="text-align:left">Часть A. Новый функционал › Критерии приемки, строка таблицы 1, стр. 2, строка 75</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-25</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Критерий приёмки</td>
+<td style="text-align:left">Покупка 31 января в 23:58 на 4 000 ₸ | Провести 1 февраля в 00:03 по Алматы | Февральский счётчик вырос на 4 000 ₸</td>
+<td style="text-align:left">«|Покупка 31 января в 23:58 на 4 000|Провести 1 февраля в 00:03 по|Февральский счётчик вырос на 4 000| |₸|Алматы|₸|»</td>
+<td style="text-align:left">Часть A. Новый функционал › Критерии приемки, строка таблицы 2, стр. 2, строки 76–77</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-26</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">Критерий приёмки</td>
+<td style="text-align:left">Расходы 19 900 ₸, порог 20 000 ₸ | Перевести 500 ₸ | Счётчик показывает 19 900 ₸</td>
+<td style="text-align:left">«|Расходы 19 900 ₸, порог 20 000 ₸|Перевести 500 ₸|Счётчик показывает 19 900 ₸|»</td>
+<td style="text-align:left">Часть A. Новый функционал › Критерии приемки, строка таблицы 4, стр. 2, строка 78</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-27</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Описание REST API: Сохранение порога. Функциональные требования: чтение порога</td>
+<td style="text-align:left">«|<strong>Description</strong>|Сохранение порога. Функциональные требования: чтение порога|»</td>
+<td style="text-align:left">Часть B. REST API › Общие параметры, строка таблицы 1, стр. 3, строка 122</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-28</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">REST type: GET</td>
+<td style="text-align:left">«|<strong>REST type</strong>|GET|»</td>
+<td style="text-align:left">Часть B. REST API › Общие параметры, строка таблицы 2, стр. 3, строка 123</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-29</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Authorization: Bearer, сессия владельца карты</td>
+<td style="text-align:left">«|<strong>Authorization</strong>|Bearer, сессия владельца карты|»</td>
+<td style="text-align:left">Часть B. REST API › Общие параметры, строка таблицы 3, стр. 3, строка 124</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-30</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Controller: AlertsController</td>
+<td style="text-align:left">«|<strong>Controller</strong>|AlertsController|»</td>
+<td style="text-align:left">Часть B. REST API › Общие параметры, строка таблицы 4, стр. 3, строка 125</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-31</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">URL type: Dev / Prod</td>
+<td style="text-align:left">«|<strong>URL type</strong>|Dev / Prod|»</td>
+<td style="text-align:left">Часть B. REST API › Общие параметры, строка таблицы 5, стр. 3, строка 126</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-32</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Request URL: Dev: /alerts/saveLimit . Prod: —</td>
+<td style="text-align:left">«|<strong>Request URL</strong>|Dev: /alerts/saveLimit . Prod: —|»</td>
+<td style="text-align:left">Часть B. REST API › Общие параметры, строка таблицы 6, стр. 3, строка 127</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-33</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">CURL: curl -G &quot;$BASE/alerts/saveLimit&quot; -H &quot;Authorization: Bearer $TOKEN&quot; --data 'cardId=demo-42&amp;amount=50000&amp;enabled=1'</td>
+<td style="text-align:left">«|<strong>CURL</strong>|curl -G &quot;$BASE/alerts/saveLimit&quot; -H &quot;Authorization: Bearer $TOKEN&quot; --data&lt;br&gt;'cardId=demo-42&amp;amount=50000&amp;enabled=1'|»</td>
+<td style="text-align:left">Часть B. REST API › Общие параметры, строка таблицы 7, стр. 3, строка 128</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-34</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">1. Проверить пользовательскую сессию.</td>
+<td style="text-align:left">«1. Проверить пользовательскую сессию.»</td>
+<td style="text-align:left">Часть B. REST API › Логика работы метода, стр. 4, строка 141</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-35</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">2. Проверить принадлежность карты клиенту.</td>
+<td style="text-align:left">«2. Проверить принадлежность карты клиенту.»</td>
+<td style="text-align:left">Часть B. REST API › Логика работы метода, стр. 4, строка 143</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-36</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">3. Проверить сумму и переключатель.</td>
+<td style="text-align:left">«3. Проверить сумму и переключатель.»</td>
+<td style="text-align:left">Часть B. REST API › Логика работы метода, стр. 4, строка 145</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-37</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">4. Заменить настройку и вернуть результат сохранения.</td>
+<td style="text-align:left">«4. Заменить настройку и вернуть результат сохранения.»</td>
+<td style="text-align:left">Часть B. REST API › Логика работы метода, стр. 4, строка 147</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-38</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">5. При отклонении суммы вернуть прежнее состояние и результат ERROR.</td>
+<td style="text-align:left">«5. При отклонении суммы вернуть прежнее состояние и результат ERROR.»</td>
+<td style="text-align:left">Часть B. REST API › Логика работы метода, стр. 4, строка 149</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-39</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">1. Целое число тенге, обе границы включены.</td>
+<td style="text-align:left">«1. Целое число тенге, обе границы включены.»</td>
+<td style="text-align:left">Часть B. REST API › Особые правила, стр. 4, строка 153</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-40</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">2. Повторное сохранение заменяет действующую настройку.</td>
+<td style="text-align:left">«2. Повторное сохранение заменяет действующую настройку.»</td>
+<td style="text-align:left">Часть B. REST API › Особые правила, стр. 4, строка 155</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-41</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">3. Изменение порога сохраняет накопленные расходы.</td>
+<td style="text-align:left">«3. Изменение порога сохраняет накопленные расходы.»</td>
+<td style="text-align:left">Часть B. REST API › Особые правила, стр. 4, строка 157</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-42</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Приложение → AlertsController → хранилище настроек → AlertsController → приложение.</td>
+<td style="text-align:left">«Приложение → AlertsController → хранилище настроек → AlertsController → приложение.»</td>
+<td style="text-align:left">Часть B. REST API › Схема, стр. 4, строка 161</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-43</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Path-параметры не используются.</td>
+<td style="text-align:left">«Не используются.»</td>
+<td style="text-align:left">Часть B. REST API › Параметры запроса › Path-параметры, стр. 4, строка 167</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-44</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Query-параметр cardId: string, 1–64, Mandatory Да, Карта клиента, Идентификатор карты, card_id</td>
+<td style="text-align:left">«|cardId|string|1–64|Да|Карта клиента|Идентификатор карты|card_id|»</td>
+<td style="text-align:left">Часть B. REST API › Параметры запроса › Query-параметры, строка таблицы 1, стр. 4, строка 173</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-45</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Query-параметр amount: integer, 32 bit, Mandatory Да, 1 000–1 000 000, Порог в тенге, limit_kzt</td>
+<td style="text-align:left">«|amount|integer|32 bit|Да|1 000–1 000 000|Порог в тенге|limit_kzt|»</td>
+<td style="text-align:left">Часть B. REST API › Параметры запроса › Query-параметры, строка таблицы 2, стр. 4, строка 174</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-46</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Query-параметр enabled: integer, 1 знак, Mandatory Да, 0 или 1, Признак включения, enabled</td>
+<td style="text-align:left">«|enabled|integer|1 знак|Да|0 или 1|Признак включения|enabled|»</td>
+<td style="text-align:left">Часть B. REST API › Параметры запроса › Query-параметры, строка таблицы 3, стр. 4, строка 175</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-47</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Content-Type: application/json</td>
+<td style="text-align:left">«- <strong>Content-Type:</strong> application/json .»</td>
+<td style="text-align:left">Часть B. REST API › Параметры запроса › Request body, стр. 4, строка 181</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-48</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Тело не используется.</td>
+<td style="text-align:left">«- Тело не используется.»</td>
+<td style="text-align:left">Часть B. REST API › Параметры запроса › Request body, стр. 4, строка 183</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-49</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.</td>
+<td style="text-align:left">«Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.»</td>
+<td style="text-align:left">Часть B. REST API › Ответ, стр. 4, строка 187</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-50</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Параметр ответа result: string, OK / ERROR, Исход сохранения</td>
+<td style="text-align:left">«|result|string|OK / ERROR|Исход сохранения|—|»</td>
+<td style="text-align:left">Часть B. REST API › Ответ, строка таблицы 1, стр. 4, строка 191</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-51</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Параметр ответа amount: string, При успехе, Порог в тенге, limit_kzt</td>
+<td style="text-align:left">«|amount|string|При успехе|Порог в тенге|limit_kzt|»</td>
+<td style="text-align:left">Часть B. REST API › Ответ, строка таблицы 2, стр. 4, строка 192</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-52</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Параметр ответа enabled: string, «0» или «1», Признак включения, enabled</td>
+<td style="text-align:left">«|enabled|string|«0» или «1»|Признак включения|enabled|»</td>
+<td style="text-align:left">Часть B. REST API › Ответ, строка таблицы 3, стр. 4, строка 193</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-53</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Параметр ответа message: string, При ошибке, Описание ошибки</td>
+<td style="text-align:left">«|message|string|При ошибке|Описание ошибки|—|»</td>
+<td style="text-align:left">Часть B. REST API › Ответ, строка таблицы 4, стр. 4, строка 194</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-54</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">200. Ответ в случае успешного выполнения метода.</td>
+<td style="text-align:left">«<strong>200.</strong> Ответ в случае успешного выполнения метода.»</td>
+<td style="text-align:left">Часть B. REST API › Статусы, стр. 5, строка 198</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-55</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">400. Ответ в случае, если параметры запроса заполнены неверно.</td>
+<td style="text-align:left">«<strong>400.</strong> Ответ в случае, если параметры запроса заполнены неверно.»</td>
+<td style="text-align:left">Часть B. REST API › Статусы, стр. 5, строка 200</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-56</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Пример ответа 200 со схемой успешного результата или ошибки.</td>
+<td style="text-align:left">«{&quot;result&quot;:&quot;OK&quot;,&quot;amount&quot;:&quot;50000&quot;,&quot;enabled&quot;:&quot;1&quot;}  или  {&quot;result&quot;:&quot;ERROR&quot;,&quot;message&quot;:&quot;Проверьте сумму&quot;}»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строки 204–208</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-57</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">401. Ответ в случае, если запрос выполнен без необходимой авторизации.</td>
+<td style="text-align:left">«<strong>401.</strong> Ответ в случае, если запрос выполнен без необходимой авторизации.»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строка 210</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-58</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">403. Ответ в случае, если на указанный ресурс доступ запрещен.</td>
+<td style="text-align:left">«<strong>403.</strong> Ответ в случае, если на указанный ресурс доступ запрещен.»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строка 210</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-59</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">500. Ответ в случае, если произошла внутренняя ошибка сервера.</td>
+<td style="text-align:left">«<strong>500.</strong> Ответ в случае, если произошла внутренняя ошибка сервера.»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строка 212</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-60</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Пример ответа 400 Unsuccessful — Bad request</td>
+<td style="text-align:left">«{&quot;message&quot;:&quot;Некорректный запрос&quot;}»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 400. Unsuccessful — Bad request, стр. 5, строка 216</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-61</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Пример ответа 401 Unsuccessful — Unauthorized</td>
+<td style="text-align:left">«{&quot;message&quot;:&quot;Требуется вход&quot;}»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 401. Unsuccessful — Unauthorized, стр. 5, строка 220</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-62</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Для чужой карты возвращается 404, как и для отсутствующей карты.</td>
+<td style="text-align:left">«Для чужой карты возвращается 404, как и для отсутствующей карты.»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 403. Unsuccessful — Forbidden, стр. 5, строка 224</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-63</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Пример ответа 404 Карта не найдена</td>
+<td style="text-align:left">«{&quot;message&quot;:&quot;Карта не найдена&quot;}»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 403. Unsuccessful — Forbidden, стр. 5, строка 226</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-64</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">API</td>
+<td style="text-align:left">Пример ответа 500 Unsuccessful — Internal server error</td>
+<td style="text-align:left">«{&quot;message&quot;:&quot;Ошибка сервиса&quot;}»</td>
+<td style="text-align:left">Часть B. REST API › Статусы › 500. Unsuccessful — Internal server error, стр. 5, строка 230</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Что агент не счёл требованиями</strong> (фрагменты рассмотрены и сознательно исключены из нарезки; пустые шаблоны и незаполненные разделы оцениваются в разделе 4):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Место</th>
+<th style="text-align:left">Фрагмент</th>
+<th style="text-align:left">Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Уведомление о расходах по карте, стр. 1, строки 1–4</td>
+<td style="text-align:left">Комплект из двух исходных документов. Текст требований не вычитывался и не исправлялся. Часть B — дочерняя спецификация, на которую ссылается раздел интеграции в части A.</td>
+<td style="text-align:left">Служебные сведения о документе, вводные пояснения и описание комплекта.</td>
+</tr>
+<tr>
+<td style="text-align:left">Часть A. Новый функционал › Общие сведения, стр. 1, строки 5–20</td>
+<td style="text-align:left">Наименование задачи | Месячный порог расходов по карте · Продукт | Мобильный банк, учебный кейс · Бизнес-процесс | Информирование держателя карты · Business owner / Product owner / Аналитик | Учебные …</td>
+<td style="text-align:left">Служебные сведения о документе и метаданные задачи (общие сведения).</td>
+</tr>
+<tr>
+<td style="text-align:left">Часть A. Новый функционал › Требования к тестированию › Тестирование требований, стр. 2, строки 65–70</td>
+<td style="text-align:left">заполняются тестировщиками</td>
+<td style="text-align:left">Пустой шаблон требований к тестированию («заполняются тестировщиками»).</td>
+</tr>
+<tr>
+<td style="text-align:left">Часть A. Новый функционал › Ревью требований, стр. 2, строки 82–113</td>
+<td style="text-align:left">Документ (версия/дата) в источнике не заполнен. Пункты чек-листа приведены как в шаблоне, отметки не проставлены. · Техническое требование зафиксировано и покрывает бизнес-требование | Да / Нет | Да /…</td>
+<td style="text-align:left">Служебные разделы ревью требований (чек-лист) и блок согласующих.</td>
+</tr>
+<tr>
+<td style="text-align:left">Часть B. REST API, стр. 3, строки 114–117</td>
+<td style="text-align:left">Дочерний документ части A: «Уведомление о расходах по карте — REST API».</td>
+<td style="text-align:left">Служебные сведения и название дочернего документа (Часть B).</td>
+</tr>
+<tr>
+<td style="text-align:left">Часть B. REST API › Общие параметры, строка таблицы 8, стр. 3, строки 129–136</td>
+<td style="text-align:left">Swagger | — · Gitlab project | Учебный контур · Author | Школа тестирования · Developer | Команда практикума</td>
+<td style="text-align:left">Служебные метаданные API и сведения об авторах и разработчиках (Swagger, Gitlab, Framework, Author, Developer).</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Проверка каждого требования</h2>
+<h3>3.1. Сводная матрица</h3>
+<p>✅ соответствует · ❌ нарушение · ⚠️ требует уточнения · — не применимо</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Требование</th>
+<th style="text-align:center">Необх.</th>
+<th style="text-align:center">Уместн.</th>
+<th style="text-align:center">Однозн.</th>
+<th style="text-align:center">Полн.</th>
+<th style="text-align:center">Единичн.</th>
+<th style="text-align:center">Выполн.</th>
+<th style="text-align:center">Провер.</th>
+<th style="text-align:center">Корр.</th>
+<th style="text-align:center">Оформл.</th>
+<th style="text-align:center">Трасс.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>R-01</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-02</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-03</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-04</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-05</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-06</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-07</strong> (Ф-1.1)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-08</strong> (Ф-1.2)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-09</strong> (Ф-2.1)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-10</strong> (Ф-2.2)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-11</strong> (Ф-2.3)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-12</strong> (Ф-2.4)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-13</strong> (Ф-3.1)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-14</strong> (Ф-3.2)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-15</strong> (Ф-4.1)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-16</strong> (Ф-4.2)</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-17</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-18</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-19</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-20</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-21</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-22</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-23</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-24</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-25</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-26</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-27</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-28</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-29</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-30</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-31</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-32</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-33</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-34</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-35</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-36</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-37</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-38</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-39</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-40</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-41</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-42</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-43</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-44</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-45</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-46</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-47</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-48</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-49</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">⚠️</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-50</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-51</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-52</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-53</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-54</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-55</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-56</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-57</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-58</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-59</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-60</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-61</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-62</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-63</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>R-64</strong></td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+</tr>
+</tbody>
+</table>
+<p>Расшифровка столбцов: Необх. — Необходимость; Уместн. — Уместность (без лишних проектных решений); Однозн. — Однозначность; Полн. — Полнота требования; Единичн. — Единичность (атомарность); Выполн. — Выполнимость; Провер. — Проверяемость; Корр. — Корректность; Оформл. — Соответствие шаблону и стандартам; Трасс. — Трассируемость.</p>
+<h3>3.2. Требования</h3>
+<h4>R-01. Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.</h4>
+<blockquote>
+<p>Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Цели, стр. 1, строка 23 · <em>Тип:</em> Бизнес-цель</p>
+<ul>
+<li>🟠 <strong>F-001 · Однозначность · Существенно.</strong> Противоречие между целью и нефункциональным требованием о моменте отправки
+<ul>
+<li><em>Цитата:</em> «Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.» — Часть A. Новый функционал › Цели, стр. 1, строка 23</li>
+<li><em>Почему это дефект:</em> Цель утверждает, что клиент узнает о достижении бюджета «в момент покупки», однако нефункциональное требование (строка 55) устанавливает задержку «в течение минуты после получения события». Это создает двусмысленность в отношении реального времени доставки уведомления.</li>
+<li><em>Как исправить:</em> Заменить «в момент покупки» на «после проведения покупки» или согласовать с нефункциональными требованиями.</li>
+<li><em>Вопрос автору:</em> Означает ли «в момент покупки», что уведомление должно доставляться мгновенно во время авторизации, несмотря на допустимую задержку в минуту из строки 55?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035, F-036, F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-02. Мобильное приложение взаимодействует с сервисом настроек. Карточный процессинг связан с учётом расходов и сервисом push.</h4>
+<blockquote>
+<p>Мобильное приложение → сервис настроек. Карточный процессинг → учёт расходов → сервис push.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Архитектура решения, стр. 1, строка 27 · <em>Тип:</em> Процесс / архитектура</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-034, F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-03. Путь к экрану: Карты → Расходы → Уведомления.</h4>
+<blockquote>
+<p>Карты → Расходы → Уведомления.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Дизайн процесса UI, стр. 1, строка 31 · <em>Тип:</em> Интерфейс (UI)</p>
+<ul>
+<li>🟡 <strong>F-003 · Единичность (атомарность) · Незначительно.</strong> Один абзац содержит 3 независимых требования
+<ul>
+<li><em>Цитата:</em> «Карты → Расходы → Уведомления. … При ошибке ввода сообщение появляется под полем.» — Часть A. Новый функционал › Дизайн процесса UI, стр. 1, строка 31</li>
+<li><em>Почему это дефект:</em> Агенту пришлось разделить формулировку на 3 самостоятельных правила (R-03, R-04, R-05). Каждое из них проверяется отдельным тестом и может быть изменено независимо; в одном пункте их нельзя по отдельности трассировать, приоритизировать и отметить как выполненные.</li>
+<li><em>Как исправить:</em> Разделить пункт на отдельные требования с собственными идентификаторами (по одному проверяемому правилу на требование).</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035, F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-04. На экране видны переключатель, поле «Порог, ₸», сумма за месяц и кнопка «Сохранить».</h4>
+<blockquote>
+<p>На экране видны переключатель, поле «Порог, ₸», сумма за месяц и кнопка «Сохранить».</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Дизайн процесса UI, стр. 1, строка 31 · <em>Тип:</em> Интерфейс (UI)</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-003 (R-03: Один абзац содержит 3 независимых требования).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035, F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-05. При ошибке ввода сообщение появляется под полем.</h4>
+<blockquote>
+<p>При ошибке ввода сообщение появляется под полем.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Дизайн процесса UI, стр. 1, строка 31 · <em>Тип:</em> Интерфейс (UI)</p>
+<ul>
+<li>🟠 <strong>F-002 · Полнота требования · Существенно.</strong> Отсутствуют тексты и условия возникновения ошибок ввода
+<ul>
+<li><em>Цитата:</em> «При ошибке ввода сообщение появляется под полем.» — Часть A. Новый функционал › Дизайн процесса UI, стр. 1, строка 31</li>
+<li><em>Почему это дефект:</em> Требование не определяет, какие именно ошибки ввода рассматриваются, каков текст сообщения и когда оно исчезает, что делает невозможным полную реализацию и тестирование интерфейса.</li>
+<li><em>Как исправить:</em> Описать конкретные тексты ошибок для каждого типа некорректного ввода.</li>
+<li><em>Вопрос автору:</em> Какие тексты сообщений об ошибках должны отображаться под полем «Порог, ₸» при различных некорректных вводах?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-003 (R-03: Один абзац содержит 3 независимых требования).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035, F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-06. Проведение покупки, пересчёт расходов, проверка порога, при достижении отправка push, завершение.</h4>
+<blockquote>
+<p>Проведение покупки → пересчёт расходов → проверка порога → при достижении отправка push → завершение.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › BPMN схема процесса, стр. 1, строка 37 · <em>Тип:</em> Процесс / архитектура</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-07 (Ф-1.1). Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно.</h4>
+<blockquote>
+<p>Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 41 · <em>Тип:</em> Функциональное</p>
+<ul>
+<li>🟡 <strong>F-004 · Единичность (атомарность) · Незначительно.</strong> Пункт Ф-1 содержит 2 независимых требования
+<ul>
+<li><em>Цитата:</em> «Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно. … По умолчанию уведомление выключено.» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 41</li>
+<li><em>Почему это дефект:</em> Агенту пришлось разделить формулировку на 2 самостоятельных правила (R-07 / Ф-1.1, R-08 / Ф-1.2). Каждое из них проверяется отдельным тестом и может быть изменено независимо; в одном пункте их нельзя по отдельности трассировать, приоритизировать и отметить как выполненные.</li>
+<li><em>Как исправить:</em> Разделить пункт на отдельные требования с собственными идентификаторами (по одному проверяемому правилу на требование).</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-036 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-08 (Ф-1.2). По умолчанию уведомление выключено.</h4>
+<blockquote>
+<p>По умолчанию уведомление выключено.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 41 · <em>Тип:</em> Функциональное</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-004 (R-07: Пункт Ф-1 содержит 2 независимых требования).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-09 (Ф-2.1). Месяц определяется по дате совершения покупки в Алматы.</h4>
+<blockquote>
+<p>Месяц определяется по дате совершения покупки в Алматы.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43 · <em>Тип:</em> Функциональное</p>
+<ul>
+<li>🟡 <strong>F-009 · Единичность (атомарность) · Незначительно.</strong> Пункт Ф-2 содержит 4 независимых требования
+<ul>
+<li><em>Цитата:</em> «Месяц определяется по дате совершения покупки в Алматы. … Переводы и снятие наличных исключаются.» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</li>
+<li><em>Почему это дефект:</em> Агенту пришлось разделить формулировку на 4 самостоятельных правила (R-09 / Ф-2.1, R-10 / Ф-2.2, R-11 / Ф-2.3, R-12 / Ф-2.4). Каждое из них проверяется отдельным тестом и может быть изменено независимо; в одном пункте их нельзя по отдельности трассировать, приоритизировать и отметить как выполненные.</li>
+<li><em>Как исправить:</em> Разделить пункт на отдельные требования с собственными идентификаторами (по одному проверяемому правилу на требование).</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-019 (R-25: Противоречие критерия приемки с правилом определения месяца расходов).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-10 (Ф-2.2). В расходы входят проведённые покупки.</h4>
+<blockquote>
+<p>В расходы входят проведённые покупки.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43 · <em>Тип:</em> Функциональное</p>
+<ul>
+<li>🟠 <strong>F-007 · Однозначность · Существенно.</strong> Неоднозначность термина провейдённые покупки
+<ul>
+<li><em>Цитата:</em> «проведённые покупки» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</li>
+<li><em>Почему это дефект:</em> Возможные трактовки: (1) В расходы включаются транзакции в статусе холдирования средств; (2) В расходы включаются только транзакции в статусе клиринга и фактического списания. Разные команды могут заложить разный статус транзакции, что приведет к расхождению сумм расходов и преждевременной отправке push.</li>
+<li><em>Как исправить:</em> Уточнить точный статус транзакции в процессинге, учитываемый в расходах.</li>
+<li><em>Вопрос автору:</em> Какие именно статусы транзакций из процессинга учитываются в составе расходов?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-009 (R-09: Пункт Ф-2 содержит 4 независимых требования).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-11 (Ф-2.3). Возврат уменьшает расходы месяца исходной покупки.</h4>
+<blockquote>
+<p>Возврат уменьшает расходы месяца исходной покупки.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43 · <em>Тип:</em> Функциональное</p>
+<ul>
+<li>🟠 <strong>F-005 · Полнота требования · Существенно.</strong> Не указана связь возврата с исходной покупкой
+<ul>
+<li><em>Цитата:</em> «Возврат уменьшает расходы месяца исходной покупки.» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</li>
+<li><em>Почему это дефект:</em> В требовании не указано, по какому идентификатору или признаку система определяет, к какой именно исходной покупке относится возврат. Без этого невозможно корректно уменьшить расходы месяца при наличии нескольких покупок.</li>
+<li><em>Как исправить:</em> Уточнить механизм связи операции возврата с исходной покупкой (например, по идентификатору исходной операции).</li>
+<li><em>Вопрос автору:</em> По какому идентификатору или реквизиту транзакции возврата система определяет исходную покупку для уменьшения расходов?</li>
+</ul>
+</li>
+<li>🟠 <strong>F-008 · Однозначность · Существенно.</strong> Неоднозначность месяца зачета операции возврата
+<ul>
+<li><em>Цитата:</em> «Возврат уменьшает расходы месяца исходной покупки» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</li>
+<li><em>Почему это дефект:</em> Возможные трактовки: (1) Возврат уменьшает расходы того календарного месяца, в котором была совершена оригинальная покупка; (2) Возврат учитывается в уменьшение расходов текущего календарного месяца факта проведения возврата. Возникнут разночтения в логике пересчета исторических данных за прошлые периоды.</li>
+<li><em>Как исправить:</em> Явно указать, в каком именно месяце учитывается операция возврата.</li>
+<li><em>Вопрос автору:</em> В каком месяце учитывается операция возврата при расчете расходов?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-009 (R-09: Пункт Ф-2 содержит 4 независимых требования).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-12 (Ф-2.4). Переводы и снятие наличных исключаются.</h4>
+<blockquote>
+<p>Переводы и снятие наличных исключаются.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43 · <em>Тип:</em> Функциональное</p>
+<ul>
+<li>🟠 <strong>F-006 · Однозначность · Существенно.</strong> Неопределённые термины переводов и снятия наличных
+<ul>
+<li><em>Цитата:</em> «Переводы и снятие наличных исключаются.» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 43</li>
+<li><em>Почему это дефект:</em> Термины «переводы» и «снятие наличных» не детализированы (отсутствуют коды MCC или типы транзакций в процессинге). Разработчики и тестировщики могут по-разному определить, какие именно операции подлежат исключению.</li>
+<li><em>Как исправить:</em> Уточнить критерии исключения операций (например, через перечисление кодов MCC или типов транзакций).</li>
+<li><em>Вопрос автору:</em> По каким признакам (типам транзакций, MCC-кодам) система должна отличать переводы и снятие наличных от покупок?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-009 (R-09: Пункт Ф-2 содержит 4 независимых требования).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-13 (Ф-3.1). Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push.</h4>
+<blockquote>
+<p>Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 45 · <em>Тип:</em> Функциональное</p>
+<ul>
+<li>🟡 <strong>F-010 · Единичность (атомарность) · Незначительно.</strong> Пункт Ф-3 содержит 2 независимых требования
+<ul>
+<li><em>Цитата:</em> «Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push. … На карту приходится максимум один такой push за календарный месяц.» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 45</li>
+<li><em>Почему это дефект:</em> Агенту пришлось разделить формулировку на 2 самостоятельных правила (R-13 / Ф-3.1, R-14 / Ф-3.2). Каждое из них проверяется отдельным тестом и может быть изменено независимо; в одном пункте их нельзя по отдельности трассировать, приоритизировать и отметить как выполненные.</li>
+<li><em>Как исправить:</em> Разделить пункт на отдельные требования с собственными идентификаторами (по одному проверяемому правилу на требование).</li>
+</ul>
+</li>
+</ul>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-14 (Ф-3.2). На карту приходится максимум один такой push за календарный месяц.</h4>
+<blockquote>
+<p>На карту приходится максимум один такой push за календарный месяц.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 1, строка 45 · <em>Тип:</em> Функциональное</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-010 (R-13: Пункт Ф-3 содержит 2 независимых требования); F-011 (R-16: Противоречие ограничения push-уведомлений при изменении порога).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-15 (Ф-4.1). При изменении порога накопленная сумма сохраняется.</h4>
+<blockquote>
+<p>При изменении порога накопленная сумма сохраняется.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 2, строка 47 · <em>Тип:</em> Функциональное</p>
+<ul>
+<li>🟠 <strong>F-012 · Однозначность · Существенно.</strong> Неоднозначность термина накопленная сумма сохраняется
+<ul>
+<li><em>Цитата:</em> «накопленная сумма сохраняется» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 2, строка 47</li>
+<li><em>Почему это дефект:</em> Возможные трактовки: (1) Сохраняется только денежная сумма фактически совершенных расходов за месяц; (2) Сохраняется денежная сумма и сбрасывается или сохраняется флаг отправки push за месяц. Непонятно, сбрасывается ли ограничение на отправку push при изменении порога.</li>
+<li><em>Как исправить:</em> Уточнить правила сохранения флага отправки push при изменении порога.</li>
+<li><em>Вопрос автору:</em> Сбрасывается ли флаг отправки push-уведомления за текущий месяц при изменении порога пользователем?</li>
+</ul>
+</li>
+<li>🟡 <strong>F-013 · Единичность (атомарность) · Незначительно.</strong> Пункт Ф-4 содержит 2 независимых требования
+<ul>
+<li><em>Цитата:</em> «При изменении порога накопленная сумма сохраняется. … Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 2, строка 47</li>
+<li><em>Почему это дефект:</em> Агенту пришлось разделить формулировку на 2 самостоятельных правила (R-15 / Ф-4.1, R-16 / Ф-4.2). Каждое из них проверяется отдельным тестом и может быть изменено независимо; в одном пункте их нельзя по отдельности трассировать, приоритизировать и отметить как выполненные.</li>
+<li><em>Как исправить:</em> Разделить пункт на отдельные требования с собственными идентификаторами (по одному проверяемому правилу на требование).</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-16 (Ф-4.2). Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.</h4>
+<blockquote>
+<p>Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 2, строка 47 · <em>Тип:</em> Функциональное</p>
+<ul>
+<li>🔴 <strong>F-011 · Корректность · Критично.</strong> Противоречие ограничения push-уведомлений при изменении порога
+<ul>
+<li><em>Цитата:</em> «Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.» — Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 2, строка 47</li>
+<li><em>Почему это дефект:</em> Требование R-16 указывает, что следующее достижение вызывает push независимо от истории предыдущей настройки, что противоречит требованию R-14 («На карту приходится максимум один такой push за календарный месяц»). Неясно, сбрасывается ли лимит отправки push при изменении порога.</li>
+<li><em>Как исправить:</em> Уточнить, сбрасывается ли месячный лимит push-уведомлений (R-14) при изменении порога, или скорректировать формулировку.</li>
+<li><em>Вопрос автору:</em> Сбрасывается ли ограничение «максимум один push за календарный месяц» при изменении порога пользователем?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-013 (R-15: Пункт Ф-4 содержит 2 независимых требования).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Соответствие шаблону и стандартам, Трассируемость.</p>
+<h4>R-17. Процессинг передает в сервис расходов информацию о проведенной покупке.</h4>
+<blockquote>
+<p>Процессинг → сервис расходов: проведена покупка.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Sequence Diagram, стр. 2, строка 51 · <em>Тип:</em> Процесс / архитектура</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-034, F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-18. Сервис расходов запрашивает у настроек порог карты.</h4>
+<blockquote>
+<p>Сервис расходов → настройки: получить порог карты.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Sequence Diagram, стр. 2, строка 51 · <em>Тип:</em> Процесс / архитектура</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-19. Сервис расходов передает в push последние четыре цифры карты и сумму при достижении порога.</h4>
+<blockquote>
+<p>Сервис расходов → push: передать последние четыре цифры карты и сумму при достижении порога.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Sequence Diagram, стр. 2, строка 51 · <em>Тип:</em> Процесс / архитектура</p>
+<ul>
+<li>🟠 <strong>F-014 · Однозначность · Существенно.</strong> Неоднозначность передаваемой суммы в push-уведомлении
+<ul>
+<li><em>Цитата:</em> «Сервис расходов → push: передать последние четыре цифры карты и сумму при достижении порога.» — Часть A. Новый функционал › Sequence Diagram, стр. 2, строка 51</li>
+<li><em>Почему это дефект:</em> Формулировка «сумму» в шаге Sequence Diagram не уточняет, какая именно сумма передается в сервис push: сумма вызвавшей покупку транзакции, текущая накопленная сумма расходов или значение установленного порога. Это приведет к разночтениям при реализации.</li>
+<li><em>Как исправить:</em> Уточнить тип передаваемой суммы (например, «сумму транзакции», «накопленную сумму расходов» или «значение порога»).</li>
+<li><em>Вопрос автору:</em> Какая именно сумма передается в сервис push в данном сообщении: сумма покупки, накопленные расходы или размер порога?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-034, F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-20. Сервис передаёт push на отправку в течение минуты после получения события.</h4>
+<blockquote>
+<p>Сервис передаёт push на отправку в течение минуты после получения события.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Нефункциональные требования, стр. 2, строка 55 · <em>Тип:</em> Нефункциональное</p>
+<ul>
+<li>🟠 <strong>F-015 · Однозначность · Существенно.</strong> Неоднозначность субъекта и условий замера времени
+<ul>
+<li><em>Цитата:</em> «Сервис передаёт push на отправку в течение минуты после получения события.» — Часть A. Новый функционал › Нефункциональные требования, стр. 2, строка 55</li>
+<li><em>Почему это дефект:</em> В формулировке не указано, какой именно сервис имеется в виду («Сервис» без конкретизации), а также не определены точные граничные условия замера времени (момент получения события и момент передачи на отправку). Это не позволяет однозначно реализовать и проверить требование.</li>
+<li><em>Как исправить:</em> Уточнить наименование сервиса и точные критерии начала и окончания интервала.</li>
+<li><em>Вопрос автору:</em> Какой именно сервис выполняет передачу и какими точными событиями ограничена минута?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-001 (R-01: Противоречие между целью и нефункциональным требованием о моменте отправки).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-034, F-035, F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-21. Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.</h4>
+<blockquote>
+<p>Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к данным, стр. 2, строка 59 · <em>Тип:</em> Данные</p>
+<ul>
+<li>🟠 <strong>F-016 · Однозначность · Существенно.</strong> Неопределенные форматы данных для сохранения
+<ul>
+<li><em>Цитата:</em> «Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.» — Часть A. Новый функционал › Требования к данным, стр. 2, строка 59</li>
+<li><em>Почему это дефект:</em> Перечислены сущности для хранения, но не указаны форматы данных и типы (например, формат месяца — YYYY-MM или строка, длина идентификаторов операции и карты). Разработчики могут выбрать разные типы данных, что приведет к несовместимости.</li>
+<li><em>Как исправить:</em> Указать типы и форматы для каждого сохраняемого поля.</li>
+<li><em>Вопрос автору:</em> Каковы точные типы данных и форматы для месяца, идентификатора карты и идентификатора операции?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-005 (R-11: Не указана связь возврата с исходной покупкой); F-017 (R-23: Отсутствует механизм обработки повторной доставки событий).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035, F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-22. Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API».</h4>
+<blockquote>
+<p>Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API».</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к интеграции, стр. 2, строка 63 · <em>Тип:</em> Интеграция</p>
+<ul>
+<li>🟡 <strong>F-018 · Единичность (атомарность) · Незначительно.</strong> Один абзац содержит 2 независимых требования
+<ul>
+<li><em>Цитата:</em> «Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API». … Повторная доставка одного события процессинга сохраняет исходный итог.» — Часть A. Новый функционал › Требования к интеграции, стр. 2, строка 63</li>
+<li><em>Почему это дефект:</em> Агенту пришлось разделить формулировку на 2 самостоятельных правила (R-22, R-23). Каждое из них проверяется отдельным тестом и может быть изменено независимо; в одном пункте их нельзя по отдельности трассировать, приоритизировать и отметить как выполненные.</li>
+<li><em>Как исправить:</em> Разделить пункт на отдельные требования с собственными идентификаторами (по одному проверяемому правилу на требование).</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035, F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-23. Повторная доставка одного события процессинга сохраняет исходный итог.</h4>
+<blockquote>
+<p>Повторная доставка одного события процессинга сохраняет исходный итог.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к интеграции, стр. 2, строка 63 · <em>Тип:</em> Интеграция</p>
+<ul>
+<li>🟠 <strong>F-017 · Полнота требования · Существенно.</strong> Отсутствует механизм обработки повторной доставки событий
+<ul>
+<li><em>Цитата:</em> «Повторная доставка одного события процессинга сохраняет исходный итог.» — Часть A. Новый функционал › Требования к интеграции, стр. 2, строка 63</li>
+<li><em>Почему это дефект:</em> Требование утверждает, что исходный итог сохраняется при повторной доставке, но не описывает, как система определяет повторное событие (например, по идентификатору операции из требований к данным) и за счет какого механизма обеспечивается идемпотентность.</li>
+<li><em>Как исправить:</em> Описать механизм обеспечения идемпотентности и идентификации дубликатов событий.</li>
+<li><em>Вопрос автору:</em> По какому идентификатору система распознает повторную доставку события и как именно блокирует повторный пересчет?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-018 (R-22: Один абзац содержит 2 независимых требования).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035, F-038 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-24. Расходы 48 500 ₸, порог 50 000 ₸ | Провести покупку на 1 500 ₸ | Итог 50 000 ₸ и один push</h4>
+<blockquote>
+<p>|Расходы 48 500 ₸, порог 50 000 ₸|Провести покупку на 1 500 ₸|Итог 50 000 ₸ и один push|</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Критерии приемки, строка таблицы 1, стр. 2, строка 75 · <em>Тип:</em> Критерий приёмки</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-25. Покупка 31 января в 23:58 на 4 000 ₸ | Провести 1 февраля в 00:03 по Алматы | Февральский счётчик вырос на 4 000 ₸</h4>
+<blockquote>
+<p>|Покупка 31 января в 23:58 на 4 000|Провести 1 февраля в 00:03 по|Февральский счётчик вырос на 4 000|
+|₸|Алматы|₸|</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Критерии приемки, строка таблицы 2, стр. 2, строки 76–77 · <em>Тип:</em> Критерий приёмки</p>
+<ul>
+<li>🔴 <strong>F-019 · Корректность · Критично.</strong> Противоречие критерия приемки с правилом определения месяца расходов
+<ul>
+<li><em>Цитата:</em> «|Покупка 31 января в 23:58 на 4 000|Провести 1 февраля в 00:03 по|Февральский счётчик вырос на 4 000| |₸|Алматы|₸|» — Часть A. Новый функционал › Критерии приемки, строка таблицы 2, стр. 2, строки 76–77</li>
+<li><em>Почему это дефект:</em> В функциональном требовании (строка 43) указано: «Месяц определяется по дате совершения покупки в Алматы». Покупка совершена 31 января в 23:58, следовательно, расходы должны войти в январский счётчик. Однако в критерии приемки ожидается рост февральского счётчика, что прямо противоречит бизнес-правилу.</li>
+<li><em>Как исправить:</em> Исправить ожидаемый результат в критерии приемки, указав январский счётчик, либо скорректировать правило определения месяца.</li>
+<li><em>Вопрос автору:</em> Почему покупка от 31 января увеличивает февральский счётчик, если правило Ф-2.1 определяет месяц по дате совершения покупки?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Соответствие шаблону и стандартам.</p>
+<h4>R-26. Расходы 19 900 ₸, порог 20 000 ₸ | Перевести 500 ₸ | Счётчик показывает 19 900 ₸</h4>
+<blockquote>
+<p>|Расходы 19 900 ₸, порог 20 000 ₸|Перевести 500 ₸|Счётчик показывает 19 900 ₸|</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Критерии приемки, строка таблицы 4, стр. 2, строка 78 · <em>Тип:</em> Критерий приёмки</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-27. Описание REST API: Сохранение порога. Функциональные требования: чтение порога</h4>
+<blockquote>
+<p>|<strong>Description</strong>|Сохранение порога. Функциональные требования: чтение порога|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Общие параметры, строка таблицы 1, стр. 3, строка 122 · <em>Тип:</em> API</p>
+<ul>
+<li>🟠 <strong>F-020 · Корректность · Существенно.</strong> Внутреннее противоречие в описании параметров REST API
+<ul>
+<li><em>Цитата:</em> «|<strong>Description</strong>|Сохранение порога. Функциональные требования: чтение порога|» — Часть B. REST API › Общие параметры, строка таблицы 1, стр. 3, строка 122</li>
+<li><em>Почему это дефект:</em> Описание метода содержит логическое противоречие: с одной стороны указано «Сохранение порога», с другой — «Функциональные требования: чтение порога». При этом в URL используется путь /alerts/saveLimit, а тип метода указан GET, хотя для сохранения параметров метод GET некорректен.</li>
+<li><em>Как исправить:</em> Привести описание, тип HTTP-метода (POST/PUT для сохранения) и путь в соответствие друг с другом.</li>
+<li><em>Вопрос автору:</em> Метод предназначен для сохранения или чтения настроек и почему используется GET-метод с путем saveLimit?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-021 (R-28: Нарушение архитектурных принципов REST при сохранении данных через GET).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Соответствие шаблону и стандартам.</p>
+<h4>R-28. REST type: GET</h4>
+<blockquote>
+<p>|<strong>REST type</strong>|GET|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Общие параметры, строка таблицы 2, стр. 3, строка 123 · <em>Тип:</em> API</p>
+<ul>
+<li>🔴 <strong>F-021 · Уместность (без лишних проектных решений) · Критично.</strong> Нарушение архитектурных принципов REST при сохранении данных через GET
+<ul>
+<li><em>Цитата:</em> «|<strong>REST type</strong>|GET|» — Часть B. REST API › Общие параметры, строка таблицы 2, стр. 3, строка 123</li>
+<li><em>Почему это дефект:</em> Метод GET по стандартам HTTP/REST предназначен исключительно для безопасного чтения данных и не должен изменять состояние системы (сохранять настройки). Использование GET для сохранения (в связке с сохранением порога) является архитектурной ошибкой.</li>
+<li><em>Как исправить:</em> Изменить REST type на POST или PUT для метода сохранения настроек.</li>
+<li><em>Вопрос автору:</em> Почему для сохранения настроек используется метод GET вместо POST или PUT в соответствии с REST-семантикой?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-020 (R-27: Внутреннее противоречие в описании параметров REST API); F-024 (R-38: Использование метода GET для операции сохранения настроек); F-027 (R-47: Противоречие: указан Content-Type при пустом теле GET-запроса); F-028 (R-49: Неопределённость диапазона статус-кодов и упоминание неописанного статуса 201).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-29. Authorization: Bearer, сессия владельца карты</h4>
+<blockquote>
+<p>|<strong>Authorization</strong>|Bearer, сессия владельца карты|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Общие параметры, строка таблицы 3, стр. 3, строка 124 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-30. Controller: AlertsController</h4>
+<blockquote>
+<p>|<strong>Controller</strong>|AlertsController|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Общие параметры, строка таблицы 4, стр. 3, строка 125 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-31. URL type: Dev / Prod</h4>
+<blockquote>
+<p>|<strong>URL type</strong>|Dev / Prod|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Общие параметры, строка таблицы 5, стр. 3, строка 126 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-32. Request URL: Dev: /alerts/saveLimit . Prod: —</h4>
+<blockquote>
+<p>|<strong>Request URL</strong>|Dev: /alerts/saveLimit . Prod: —|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Общие параметры, строка таблицы 6, стр. 3, строка 127 · <em>Тип:</em> API</p>
+<ul>
+<li>🟠 <strong>F-022 · Полнота требования · Существенно.</strong> Отсутствует URL метода для продуктовой среды
+<ul>
+<li><em>Цитата:</em> «Dev: /alerts/saveLimit . Prod: —» — Часть B. REST API › Общие параметры, строка таблицы 6, стр. 3, строка 127</li>
+<li><em>Почему это дефект:</em> В параметре Request URL для продуктовой среды указан прочерк («—»), хотя метод выполняет сохранение настроек. Без продуктового URL интеграция с сервисом в Production невозможна.</li>
+<li><em>Как исправить:</em> Указать реальный Production URL для метода сохранения порога.</li>
+<li><em>Вопрос автору:</em> Какой URL будет использоваться для метода сохранения порога в продуктовой среде?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-33. CURL: curl -G &quot;$BASE/alerts/saveLimit&quot; -H &quot;Authorization: Bearer $TOKEN&quot; --data 'cardId=demo-42&amp;amount=50000&amp;enabled=1'</h4>
+<blockquote>
+<p>|<strong>CURL</strong>|curl -G &quot;$BASE/alerts/saveLimit&quot; -H &quot;Authorization: Bearer $TOKEN&quot; --data&lt;br&gt;'cardId=demo-42&amp;amount=50000&amp;enabled=1'|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Общие параметры, строка таблицы 7, стр. 3, строка 128 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-021 (R-28: Нарушение архитектурных принципов REST при сохранении данных через GET).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-34. 1. Проверить пользовательскую сессию.</h4>
+<blockquote>
+<ol>
+<li>Проверить пользовательскую сессию.</li>
+</ol>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Логика работы метода, стр. 4, строка 141 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-35. 2. Проверить принадлежность карты клиенту.</h4>
+<blockquote>
+<ol start="2">
+<li>Проверить принадлежность карты клиенту.</li>
+</ol>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Логика работы метода, стр. 4, строка 143 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-36. 3. Проверить сумму и переключатель.</h4>
+<blockquote>
+<ol start="3">
+<li>Проверить сумму и переключатель.</li>
+</ol>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Логика работы метода, стр. 4, строка 145 · <em>Тип:</em> API</p>
+<ul>
+<li>🟠 <strong>F-023 · Однозначность · Существенно.</strong> Неопределённость проверок суммы и переключателя
+<ul>
+<li><em>Цитата:</em> «Проверить сумму и переключатель.» — Часть B. REST API › Логика работы метода, стр. 4, строка 145</li>
+<li><em>Почему это дефект:</em> Возможные трактовки: (1) Требуется проверить только синтаксическую корректность и границы диапазона; (2) Требуется проверить соответствие условиям счёта и правам клиента. Разработчик может ограничиться базовой валидацией типов, пропустив бизнес-проверки.</li>
+<li><em>Как исправить:</em> Конкретизировать список проверок для суммы и переключателя.</li>
+<li><em>Вопрос автору:</em> Какие именно проверки суммы и переключателя должны выполняться на данном шаге?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-37. 4. Заменить настройку и вернуть результат сохранения.</h4>
+<blockquote>
+<ol start="4">
+<li>Заменить настройку и вернуть результат сохранения.</li>
+</ol>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Логика работы метода, стр. 4, строка 147 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-38. 5. При отклонении суммы вернуть прежнее состояние и результат ERROR.</h4>
+<blockquote>
+<ol start="5">
+<li>При отклонении суммы вернуть прежнее состояние и результат ERROR.</li>
+</ol>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Логика работы метода, стр. 4, строка 149 · <em>Тип:</em> API</p>
+<ul>
+<li>🔴 <strong>F-024 · Уместность (без лишних проектных решений) · Критично.</strong> Использование метода GET для операции сохранения настроек
+<ul>
+<li><em>Цитата:</em> «5. При отклонении суммы вернуть прежнее состояние и результат ERROR.» — Часть B. REST API › Логика работы метода, стр. 4, строка 149</li>
+<li><em>Почему это дефект:</em> В спецификации метода указан тип GET, но логика работы требует изменения настроек на сервере. Согласно стандартам REST и HTTP-семантике, методы GET должны быть безопасными и не изменять состояние ресурса.</li>
+<li><em>Как исправить:</em> Изменить REST type с GET на POST или PUT для операций сохранения настроек.</li>
+<li><em>Вопрос автору:</em> Почему для метода изменения и сохранения настроек используется HTTP-метод GET вместо POST/PUT?</li>
+</ul>
+</li>
+<li>🟠 <strong>F-025 · Однозначность · Существенно.</strong> Неоднозначность термина прежнее состояние при ошибке
+<ul>
+<li><em>Цитата:</em> «вернуть прежнее состояние» — Часть B. REST API › Логика работы метода, стр. 4, строка 149</li>
+<li><em>Почему это дефект:</em> Возможные трактовки: (1) Означает восстановление предыдущих значений настроек в базе данных; (2) Означает возврат интерфейса мобильного приложения на предыдущий экран. Разработчик серверного метода может попытаться реализовать управление клиентским интерфейсом вместо отката данных.</li>
+<li><em>Как исправить:</em> Уточнить, что при отклонении суммы восстанавливаются предыдущие значения параметров в хранилище.</li>
+<li><em>Вопрос автору:</em> Что именно возвращается в прежнее состояние: данные в хранилище или интерфейс приложения?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-39. 1. Целое число тенге, обе границы включены.</h4>
+<blockquote>
+<ol>
+<li>Целое число тенге, обе границы включены.</li>
+</ol>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Особые правила, стр. 4, строка 153 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-40. 2. Повторное сохранение заменяет действующую настройку.</h4>
+<blockquote>
+<ol start="2">
+<li>Повторное сохранение заменяет действующую настройку.</li>
+</ol>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Особые правила, стр. 4, строка 155 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-41. 3. Изменение порога сохраняет накопленные расходы.</h4>
+<blockquote>
+<ol start="3">
+<li>Изменение порога сохраняет накопленные расходы.</li>
+</ol>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Особые правила, стр. 4, строка 157 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-42. Приложение → AlertsController → хранилище настроек → AlertsController → приложение.</h4>
+<blockquote>
+<p>Приложение → AlertsController → хранилище настроек → AlertsController → приложение.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Схема, стр. 4, строка 161 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-43. Path-параметры не используются.</h4>
+<blockquote>
+<p>Не используются.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Параметры запроса › Path-параметры, стр. 4, строка 167 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-44. Query-параметр cardId: string, 1–64, Mandatory Да, Карта клиента, Идентификатор карты, card_id</h4>
+<blockquote>
+<p>|cardId|string|1–64|Да|Карта клиента|Идентификатор карты|card_id|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Параметры запроса › Query-параметры, строка таблицы 1, стр. 4, строка 173 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-45. Query-параметр amount: integer, 32 bit, Mandatory Да, 1 000–1 000 000, Порог в тенге, limit_kzt</h4>
+<blockquote>
+<p>|amount|integer|32 bit|Да|1 000–1 000 000|Порог в тенге|limit_kzt|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Параметры запроса › Query-параметры, строка таблицы 2, стр. 4, строка 174 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-46. Query-параметр enabled: integer, 1 знак, Mandatory Да, 0 или 1, Признак включения, enabled</h4>
+<blockquote>
+<p>|enabled|integer|1 знак|Да|0 или 1|Признак включения|enabled|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Параметры запроса › Query-параметры, строка таблицы 3, стр. 4, строка 175 · <em>Тип:</em> API</p>
+<ul>
+<li>🟡 <strong>F-026 · Однозначность · Незначительно.</strong> Неоднозначность описания формата один знак
+<ul>
+<li><em>Цитата:</em> «1 знак» — Часть B. REST API › Параметры запроса › Query-параметры, строка таблицы 3, стр. 4, строка 175</li>
+<li><em>Почему это дефект:</em> Возможные трактовки: (1) Означает ограничение длины строки ровно в один символ; (2) Означает числовой диапазон от 0 до 9. Разработчик может применить строковую валидацию длины вместо проверки диапазона 0 или 1.</li>
+<li><em>Как исправить:</em> Заменить описание формата на числовой диапазон 0–1.</li>
+<li><em>Вопрос автору:</em> Что означает ограничение 1 знак: длину строки или диапазон цифр?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-47. Content-Type: application/json</h4>
+<blockquote>
+<ul>
+<li><strong>Content-Type:</strong> application/json .</li>
+</ul>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Параметры запроса › Request body, стр. 4, строка 181 · <em>Тип:</em> API</p>
+<ul>
+<li>🟡 <strong>F-027 · Корректность · Незначительно.</strong> Противоречие: указан Content-Type при пустом теле GET-запроса
+<ul>
+<li><em>Цитата:</em> «- <strong>Content-Type:</strong> application/json .» — Часть B. REST API › Параметры запроса › Request body, стр. 4, строка 181</li>
+<li><em>Почему это дефект:</em> В требовании указан заголовок Content-Type для тела запроса, однако в R-48 указано, что тело не используется, а в R-28 метод имеет тип GET. Для GET-запросов без тела заголовок Content-Type не имеет смысла и создает противоречие со спецификацией метода.</li>
+<li><em>Как исправить:</em> Удалите строку с Content-Type, так как в GET-запросе тело не используется.</li>
+<li><em>Вопрос автору:</em> Зачем указан Content-Type для GET-запроса с пустым телом?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Соответствие шаблону и стандартам.</p>
+<h4>R-48. Тело не используется.</h4>
+<blockquote>
+<ul>
+<li>Тело не используется.</li>
+</ul>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Параметры запроса › Request body, стр. 4, строка 183 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-027 (R-47: Противоречие: указан Content-Type при пустом теле GET-запроса).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-49. Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.</h4>
+<blockquote>
+<p>Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Ответ, стр. 4, строка 187 · <em>Тип:</em> API</p>
+<ul>
+<li>🟠 <strong>F-028 · Однозначность · Существенно.</strong> Неопределённость диапазона статус-кодов и упоминание неописанного статуса 201
+<ul>
+<li><em>Цитата:</em> «Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.» — Часть B. REST API › Ответ, стр. 4, строка 187</li>
+<li><em>Почему это дефект:</em> Формулировка «401 и далее» является расплывчатой и не определяет точный перечень кодов ошибок. Кроме того, код 201 (Created) указан как успешный для метода GET, но статус 201 никак не описан в разделе статусов ниже, что создает неполноту спецификации.</li>
+<li><em>Как исправить:</em> Уточните список статус-кодов явно (например, 200, 400, 401, 403, 500) и уберите статус 201 для GET-метода.</li>
+<li><em>Вопрос автору:</em> Какие именно коды ошибок покрывает фраза «и далее» и почему для GET-метода указан статус 201?</li>
+</ul>
+</li>
+</ul>
+<p><em>Требует уточнения:</em> Полнота требования — Статус 201 упомянут как успешный, но отсутствует в разделе статусов..</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-50. Параметр ответа result: string, OK / ERROR, Исход сохранения</h4>
+<blockquote>
+<p>|result|string|OK / ERROR|Исход сохранения|—|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Ответ, строка таблицы 1, стр. 4, строка 191 · <em>Тип:</em> API</p>
+<ul>
+<li>🟡 <strong>F-029 · Однозначность · Незначительно.</strong> Двусмысленность термина «Исход сохранения»
+<ul>
+<li><em>Цитата:</em> «Исход сохранения» — Часть B. REST API › Ответ, строка таблицы 1, стр. 4, строка 191</li>
+<li><em>Почему это дефект:</em> Возможные трактовки: (1) Термин означает результат выполнения операции сохранения (успех или неуспех); (2) Термин означает исходные данные или источник, использованные при сохранении. Нестандартная терминология может вызвать путаницу при реализации интерфейса интеграции и написании автотестов.</li>
+<li><em>Как исправить:</em> Заменить термин «Исход сохранения» на стандартный «Результат сохранения».</li>
+<li><em>Вопрос автору:</em> Что именно обозначает поле с описанием «Исход сохранения» в схеме ответа метода?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-51. Параметр ответа amount: string, При успехе, Порог в тенге, limit_kzt</h4>
+<blockquote>
+<p>|amount|string|При успехе|Порог в тенге|limit_kzt|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Ответ, строка таблицы 2, стр. 4, строка 192 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-52. Параметр ответа enabled: string, «0» или «1», Признак включения, enabled</h4>
+<blockquote>
+<p>|enabled|string|«0» или «1»|Признак включения|enabled|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Ответ, строка таблицы 3, стр. 4, строка 193 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-53. Параметр ответа message: string, При ошибке, Описание ошибки</h4>
+<blockquote>
+<p>|message|string|При ошибке|Описание ошибки|—|</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Ответ, строка таблицы 4, стр. 4, строка 194 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-54. 200. Ответ в случае успешного выполнения метода.</h4>
+<blockquote>
+<p><strong>200.</strong> Ответ в случае успешного выполнения метода.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы, стр. 5, строка 198 · <em>Тип:</em> API</p>
+<ul>
+<li>🟡 <strong>F-030 · Корректность · Незначительно.</strong> Некорректное наименование статуса 200 как Created
+<ul>
+<li><em>Цитата:</em> «<strong>200.</strong> Ответ в случае успешного выполнения метода.» — Часть B. REST API › Статусы, стр. 5, строка 198</li>
+<li><em>Почему это дефект:</em> В подразделе статусов статус 200 сопровождается заголовком «200. Successful — Created» (строка 202). По стандартам HTTP код 201 соответствует Created, а код 200 — OK, что создает терминологическую путаницу.</li>
+<li><em>Как исправить:</em> Исправьте заголовок в строке 202 на «200. Successful — OK».</li>
+<li><em>Вопрос автору:</em> Почему статус 200 назван Created вместо OK?</li>
+</ul>
+</li>
+</ul>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-028 (R-49: Неопределённость диапазона статус-кодов и упоминание неописанного статуса 201).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Соответствие шаблону и стандартам.</p>
+<h4>R-55. 400. Ответ в случае, если параметры запроса заполнены неверно.</h4>
+<blockquote>
+<p><strong>400.</strong> Ответ в случае, если параметры запроса заполнены неверно.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы, стр. 5, строка 200 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-56. Пример ответа 200 со схемой успешного результата или ошибки.</h4>
+<blockquote>
+<p>{&quot;result&quot;:&quot;OK&quot;,&quot;amount&quot;:&quot;50000&quot;,&quot;enabled&quot;:&quot;1&quot;}</p>
+<p>или</p>
+<p>{&quot;result&quot;:&quot;ERROR&quot;,&quot;message&quot;:&quot;Проверьте сумму&quot;}</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строки 204–208 · <em>Тип:</em> API</p>
+<ul>
+<li>🟠 <strong>F-031 · Корректность · Существенно.</strong> Противоречие кодов ответа и формата ошибки в HTTP 200
+<ul>
+<li><em>Цитата:</em> «{&quot;result&quot;:&quot;ERROR&quot;,&quot;message&quot;:&quot;Проверьте сумму&quot;}» — Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строка 208</li>
+<li><em>Почему это дефект:</em> В разделе успешного ответа HTTP 200 приводится пример возврата бизнес-ошибки с результатом ERROR. Это противоречит стандарту HTTP-семантики и дублирует назначение кода 400, описанного отдельно.</li>
+<li><em>Как исправить:</em> Перенести пример с результатом ERROR в секцию кода 400 Bad Request, а в ответе 200 оставлять исключительно успешный результат.</li>
+<li><em>Вопрос автору:</em> Почему бизнес-ошибка проверки суммы возвращается со статусом 200 OK, а не 400 Bad Request?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Соответствие шаблону и стандартам.</p>
+<h4>R-57. 401. Ответ в случае, если запрос выполнен без необходимой авторизации.</h4>
+<blockquote>
+<p><strong>401.</strong> Ответ в случае, если запрос выполнен без необходимой авторизации.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строка 210 · <em>Тип:</em> API</p>
+<ul>
+<li>🟡 <strong>F-032 · Единичность (атомарность) · Незначительно.</strong> Один абзац содержит 2 независимых требования
+<ul>
+<li><em>Цитата:</em> «<strong>401.</strong> Ответ в случае, если запрос выполнен без необходимой авторизации. … <strong>403.</strong> Ответ в случае, если на указанный ресурс доступ запрещен.» — Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строка 210</li>
+<li><em>Почему это дефект:</em> Агенту пришлось разделить формулировку на 2 самостоятельных правила (R-57, R-58). Каждое из них проверяется отдельным тестом и может быть изменено независимо; в одном пункте их нельзя по отдельности трассировать, приоритизировать и отметить как выполненные.</li>
+<li><em>Как исправить:</em> Разделить пункт на отдельные требования с собственными идентификаторами (по одному проверяемому правилу на требование).</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-58. 403. Ответ в случае, если на указанный ресурс доступ запрещен.</h4>
+<blockquote>
+<p><strong>403.</strong> Ответ в случае, если на указанный ресурс доступ запрещен.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строка 210 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-032 (R-57: Один абзац содержит 2 независимых требования).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-59. 500. Ответ в случае, если произошла внутренняя ошибка сервера.</h4>
+<blockquote>
+<p><strong>500.</strong> Ответ в случае, если произошла внутренняя ошибка сервера.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 200. Successful — Created, стр. 5, строка 212 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-60. Пример ответа 400 Unsuccessful — Bad request</h4>
+<blockquote>
+<p>{&quot;message&quot;:&quot;Некорректный запрос&quot;}</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 400. Unsuccessful — Bad request, стр. 5, строка 216 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Связано с замечаниями к другим требованиям:</em> F-031 (R-56: Противоречие кодов ответа и формата ошибки в HTTP 200).</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-61. Пример ответа 401 Unsuccessful — Unauthorized</h4>
+<blockquote>
+<p>{&quot;message&quot;:&quot;Требуется вход&quot;}</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 401. Unsuccessful — Unauthorized, стр. 5, строка 220 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-62. Для чужой карты возвращается 404, как и для отсутствующей карты.</h4>
+<blockquote>
+<p>Для чужой карты возвращается 404, как и для отсутствующей карты.</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 403. Unsuccessful — Forbidden, стр. 5, строка 224 · <em>Тип:</em> API</p>
+<ul>
+<li>🟠 <strong>F-033 · Корректность · Существенно.</strong> Противоречие между заголовком 403 и возвращаемым кодом 404
+<ul>
+<li><em>Цитата:</em> «Для чужой карты возвращается 404, как и для отсутствующей карты.» — Часть B. REST API › Статусы › 403. Unsuccessful — Forbidden, стр. 5, строка 224</li>
+<li><em>Почему это дефект:</em> Данное требование размещено в подразделе с заголовком 403 (Forbidden), но явно указывает возвращаемый код 404. Это создает прямое противоречие в спецификации статус-кодов API.</li>
+<li><em>Как исправить:</em> Исправить заголовок подраздела на 404 Not Found либо изменить возвращаемый код на 403 для чужой карты в соответствии с заголовком.</li>
+<li><em>Вопрос автору:</em> Какой именно HTTP статус-код должен возвращаться для чужой карты — 403 или 404?</li>
+</ul>
+</li>
+</ul>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Соответствие шаблону и стандартам.</p>
+<h4>R-63. Пример ответа 404 Карта не найдена</h4>
+<blockquote>
+<p>{&quot;message&quot;:&quot;Карта не найдена&quot;}</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 403. Unsuccessful — Forbidden, стр. 5, строка 226 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h4>R-64. Пример ответа 500 Unsuccessful — Internal server error</h4>
+<blockquote>
+<p>{&quot;message&quot;:&quot;Ошибка сервиса&quot;}</p>
+</blockquote>
+<p><em>Место:</em> Часть B. REST API › Статусы › 500. Unsuccessful — Internal server error, стр. 5, строка 230 · <em>Тип:</em> API</p>
+<p>Собственных нарушений не выявлено.</p>
+<p><em>Также затронуто замечаниями к набору:</em> F-035 (см. раздел 4).</p>
+<p><em>Соответствует критериям:</em> Необходимость, Уместность (без лишних проектных решений), Однозначность, Полнота требования, Единичность (атомарность), Выполнимость, Проверяемость, Корректность, Соответствие шаблону и стандартам.</p>
+<h2>4. Проверка всего набора требований</h2>
+<h3>4.1. Свойства набора</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Критерий</th>
+<th style="text-align:left">Источник</th>
+<th style="text-align:left">Вердикт</th>
+<th style="text-align:left">Обоснование</th>
+<th style="text-align:left">Замечания</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Полнота набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6; IEEE Std 830-1998, 4.3.3</td>
+<td style="text-align:left">❌ Нарушение</td>
+<td style="text-align:left">В спецификации отсутствуют данные тестирования, таблица согласования, URL продуктовой среды и описание интерфейсов.</td>
+<td style="text-align:left">F-002, F-005, F-017, F-022, F-037, F-041, F-034</td>
+</tr>
+<tr>
+<td style="text-align:left">Непротиворечивость набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6; IEEE Std 830-1998, 4.3.4</td>
+<td style="text-align:left">❌ Нарушение</td>
+<td style="text-align:left">Обнаружены критические противоречия в логике пуш-уведомлений, определении месяцев и кодах HTTP-ответов.</td>
+<td style="text-align:left">F-001, F-011, F-019, F-020, F-027, F-031, F-033, F-036</td>
+</tr>
+<tr>
+<td style="text-align:left">Выполнимость набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6</td>
+<td style="text-align:left">❌ Нарушение</td>
+<td style="text-align:left">Нарушены архитектурные принципы REST API (сохранение данных через метод GET), таблица согласующих не заполнена.</td>
+<td style="text-align:left">F-021, F-024, F-041</td>
+</tr>
+<tr>
+<td style="text-align:left">Понятность набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6</td>
+<td style="text-align:left">❌ Нарушение</td>
+<td style="text-align:left">Множество терминов и условий в требованиях определены нечетко или имеют двусмысленность формулировок.</td>
+<td style="text-align:left">F-006, F-014, F-015, F-016, F-007, F-008, F-012, F-025, F-026, F-023, F-029</td>
+</tr>
+<tr>
+<td style="text-align:left">Подтверждаемость набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6</td>
+<td style="text-align:left">❌ Нарушение</td>
+<td style="text-align:left">Раздел тестирования содержит заглушку, а ревью-чек-лист в документе полностью не заполнен.</td>
+<td style="text-align:left">F-037, F-040, F-038</td>
+</tr>
+<tr>
+<td style="text-align:left">Ранжирование по важности и стабильности</td>
+<td style="text-align:left">IEEE Std 830-1998, 4.3.5</td>
+<td style="text-align:left">⚠️ Требует уточнения</td>
+<td style="text-align:left">Требования в документе не ранжированы по степени важности или приоритету.</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Модифицируемость</td>
+<td style="text-align:left">IEEE Std 830-1998, 4.3.7</td>
+<td style="text-align:left">❌ Нарушение</td>
+<td style="text-align:left">Отсутствует версионирование документа, история изменений и уникальные идентификаторы у большинства требований.</td>
+<td style="text-align:left">F-035, F-039</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2. Замечания к набору требований</h3>
+<h4>🔴 F-038. Критериями приёмки не покрыто 12 из 18 требований</h4>
+<p><em>Критерий:</em> Подтверждаемость набора · <em>Серьёзность:</em> Критично · <em>Затронутые требования:</em> R-01, R-03, R-04, R-05, R-08, R-11, R-15, R-16, R-20, R-21, R-22, R-23</p>
+<blockquote>
+<p>|Расходы 48 500 ₸, порог 50 000 ₸|Провести покупку на 1 500 ₸|Итог 50 000 ₸ и один push|</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Критерии приемки, строка таблицы 1, стр. 2, строка 75</p>
+<p>По трассировке ни один критерий приёмки не проверяет требования: R-01, R-03, R-04, R-05, R-08, R-11, R-15, R-16, R-20, R-21, R-22, R-23. Всего критериев приёмки в документе: 3. Без них нельзя однозначно принять реализацию: тестировщикам придётся самим придумывать ожидаемые результаты.</p>
+<p><strong>Как исправить:</strong> Добавить критерии приёмки (исходные условия — действие — ожидаемый результат) для каждого непокрытого требования, включая граничные значения и негативные сценарии.</p>
+<p><strong>Вопрос автору:</strong> Кто и когда дополнит критерии приёмки для непокрытых требований?</p>
+<h4>🟠 F-034. Не описаны интерфейсы взаимодействия с процессингом и сервисом push</h4>
+<p><em>Критерий:</em> Полнота набора · <em>Серьёзность:</em> Существенно · <em>Затронутые требования:</em> R-02, R-17, R-19, R-20</p>
+<blockquote>
+<p>Мобильный банк, карточный процессинг, сервис уведомлений</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Общие сведения, строка таблицы 6, стр. 1, строка 16</p>
+<p>В архитектуре и бизнес-процессе задействованы карточный процессинг и сервис уведомлений, но набор требований не содержит описания интеграционных интерфейсов, контрактов и форматов обмена данными с этими системами, в отличие от сервиса настроек.</p>
+<p><strong>Как исправить:</strong> Описать спецификации интерфейсов (API или протоколы обмена сообщениями) для карточного процессинга и сервиса уведомлений.</p>
+<p><strong>Вопрос автору:</strong> Каким протоколом и в каком формате карточный процессинг передает событие проведенной покупки?</p>
+<h4>🟠 F-035. У 54 из 64 требований нет собственного идентификатора в документе</h4>
+<p><em>Критерий:</em> Трассируемость · <em>Серьёзность:</em> Существенно · <em>Затронутые требования:</em> R-01, R-02, R-03, R-04, R-05, R-06, R-17, R-18, R-19, R-20, R-21, R-22, R-23, R-24, R-25, R-26, R-27, R-28, R-29, R-30, R-31, R-32, R-33, R-34, R-35, R-36, R-37, R-38, R-39, R-40, R-41, R-42, R-43, R-44, R-45, R-46, R-47, R-48, R-49, R-50, R-51, R-52, R-53, R-54, R-55, R-56, R-57, R-58, R-59, R-60, R-61, R-62, R-63, R-64</p>
+<blockquote>
+<p>Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Цели, стр. 1, строка 23</p>
+<p>На эти требования нельзя однозначно сослаться из дизайна, тест-кейсов и замечаний ревью: идентификаторы в отчёте (R-…) присвоены агентом и не существуют в самом документе. Затронуты требования: R-01, R-02, R-03, R-04, R-05, R-06, R-17, R-18, R-19, R-20, R-21, R-22, R-23, R-24, R-25, R-26, R-27, R-28, R-29, R-30, R-31, R-32, R-33, R-34, R-35, R-36, R-37, R-38, R-39, R-40, R-41, R-42, R-43, R-44, R-45, R-46, R-47, R-48, R-49, R-50, R-51, R-52, R-53, R-54, R-55, R-56, R-57, R-58, R-59, R-60, R-61, R-62, R-63, R-64.</p>
+<p><strong>Как исправить:</strong> Присвоить каждому требованию, критерию приёмки и элементу спецификации API уникальный устойчивый идентификатор (например, НФТ-1, ДАН-1, КП-1, API-1).</p>
+<p><strong>Вопрос автору:</strong> Какую схему идентификаторов использовать для требований вне раздела функциональных требований?</p>
+<h4>🟠 F-037. Раздел «Тестирование требований» не заполнен: вместо содержания заглушка</h4>
+<p><em>Критерий:</em> Полнота набора · <em>Серьёзность:</em> Существенно</p>
+<blockquote>
+<p>заполняются тестировщиками</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Требования к тестированию › Тестирование требований, стр. 2, строка 69</p>
+<p>В разделе «Часть A. Новый функционал › Требования к тестированию › Тестирование требований» вместо требований стоит заглушка «заполняются тестировщиками». Раздел обязателен по структуре документа; пока он не заполнен, документ нельзя считать полным.</p>
+<p><strong>Как исправить:</strong> Заполнить раздел содержательно или явно указать, что он не требуется, с обоснованием.</p>
+<h4>🟠 F-039. Отсутствует версионирование и история изменений документа</h4>
+<p><em>Критерий:</em> Модифицируемость · <em>Серьёзность:</em> Существенно</p>
+<blockquote>
+<p>Документ (версия/дата) в источнике не заполнен. Пункты чек-листа приведены как в шаблоне, отметки не проставлены.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Ревью требований, стр. 2, строка 84</p>
+<p>В документе не зафиксированы версия, дата создания и история изменений, что нарушает требования к модифицируемости и управлению конфигурацией спецификации по IEEE Std 830-1998. Без истории изменений невозможно отследить преемственность правок.</p>
+<p><strong>Как исправить:</strong> Указать текущую версию документа, дату и таблицу истории изменений в заглавной части спецификации.</p>
+<p><strong>Вопрос автору:</strong> Какая текущая версия документа присвоена данному комплекту требований?</p>
+<h4>🟠 F-040. Чек-лист «Часть A. Новый функционал › Ревью требований» не заполнен: 14 пунктов без отметок</h4>
+<p><em>Критерий:</em> Подтверждаемость набора · <em>Серьёзность:</em> Существенно</p>
+<blockquote>
+<p>Техническое требование зафиксировано и покрывает бизнес-требование</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Ревью требований, строка таблицы 1, стр. 2, строка 88</p>
+<p>В таблице раздела «Часть A. Новый функционал › Ревью требований» у 14 из 14 пунктов оставлены варианты ответа шаблона («Да / Нет») без выбора. Документ формально не прошёл ревью по этому чек-листу.</p>
+<p><strong>Как исправить:</strong> Провести ревью и проставить отметки по каждому пункту с примечаниями.</p>
+<h4>🟠 F-041. Таблица в разделе «Часть A. Новый функционал › Блок согласующих» не заполнена</h4>
+<p><em>Критерий:</em> Выполнимость набора · <em>Серьёзность:</em> Существенно</p>
+<blockquote>
+<p>Подразделение ФИО ответственного | Подпись</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Блок согласующих, стр. 3, строка 109</p>
+<p>Таблица (Подразделение ФИО ответственного,Подпись) в разделе «Часть A. Новый функционал › Блок согласующих» содержит только пустые строки.</p>
+<p><strong>Как исправить:</strong> Заполнить таблицу (ответственные, согласования) до передачи документа в разработку.</p>
+<h4>🟡 F-036. Терминологическое расхождение между целью и требованиями</h4>
+<p><em>Критерий:</em> Непротиворечивость набора · <em>Серьёзность:</em> Незначительно · <em>Затронутые требования:</em> R-01, R-07</p>
+<blockquote>
+<p>Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.</p>
+</blockquote>
+<p><em>Место:</em> Часть A. Новый функционал › Цели, стр. 1, строка 23</p>
+<p>В разделе целей используется термин личного бюджета, в то время как в функциональных требованиях и интерфейсе применяется термин порога, что создает внутреннюю непоследовательность в наименовании одной сущности.</p>
+<p><strong>Как исправить:</strong> Привести терминологию к единообразию, используя везде единое наименование.</p>
+<p><strong>Вопрос автору:</strong> Являются ли личный бюджет и порог синонимами в контексте данного функционала?</p>
+<h3>4.3. Покрытие требований критериями приёмки</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Требование</th>
+<th style="text-align:left">Покрыто критериями приёмки</th>
+<th style="text-align:left">Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">R-01</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Цель информирования не покрыта прямыми критериями приёмки.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-03</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Путь к экрану не проверяется критериями.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-04</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Элементы интерфейса не проверяются критериями.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-05</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Сообщения об ошибках ввода не проверяются.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-07</td>
+<td style="text-align:left">R-24, R-26</td>
+<td style="text-align:left">Задание порога проверяется через тестовые значения.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-08</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Состояние по умолчанию не проверяется.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-09</td>
+<td style="text-align:left">R-25</td>
+<td style="text-align:left">Определение месяца по Алматы проверяется покупкой.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-10</td>
+<td style="text-align:left">R-24, R-25</td>
+<td style="text-align:left">Учёт проведённых покупок проверяется расчётом суммы.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-11</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Уменьшение расходов при возврате не покрыто.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-12</td>
+<td style="text-align:left">R-26</td>
+<td style="text-align:left">Исключение переводов проверяется тестовым переводом.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-13</td>
+<td style="text-align:left">R-24</td>
+<td style="text-align:left">Достижение порога и push проверяются покупкой.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-14</td>
+<td style="text-align:left">R-24</td>
+<td style="text-align:left">Лимит один push в месяц проверяется расчётом.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-15</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Сохранение суммы при изменении порога не покрыто.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-16</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Вызов push при новом пороге не покрыт.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-20</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Время отправки push не проверяется критериями.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-21</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Требования к данным не покрыты критериями.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-22</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Интеграция с REST API не покрыта критериями.</td>
+</tr>
+<tr>
+<td style="text-align:left">R-23</td>
+<td style="text-align:left">❌ не покрыто</td>
+<td style="text-align:left">Повторная доставка событий не покрыта критериями.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.4. Чек-лист ревью из документа, заполненный агентом</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Пункт чек-листа</th>
+<th style="text-align:left">Ответ агента</th>
+<th style="text-align:left">Обоснование</th>
+<th style="text-align:left">Замечания</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Техническое требование зафиксировано и покрывает бизнес-требование</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Выявлены противоречия между целью и нефункциональными требованиями.</td>
+<td style="text-align:left">F-001</td>
+</tr>
+<tr>
+<td style="text-align:left">Функциональная спецификация имеет структурированное описание (по стандарту, шаблону)</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Пункт содержит множественные независимые требования и не имеет собственных идентификаторов в документе.</td>
+<td style="text-align:left">F-035, F-003, F-004, F-009, F-010, F-013, F-018, F-032</td>
+</tr>
+<tr>
+<td style="text-align:left">Sequence-диаграммы, предусмотрены взаимодействия систем, компонентов и решений</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Не описаны детальные интерфейсы взаимодействия с процессингом и сервисом push.</td>
+<td style="text-align:left">F-034</td>
+</tr>
+<tr>
+<td style="text-align:left">Требование покрывает спецификацию UX/UI дизайна</td>
+<td style="text-align:left"><strong>Недостаточно данных</strong></td>
+<td style="text-align:left">Описание UI ограничено одним абзацем без детальных спецификаций и текстов ошибок.</td>
+<td style="text-align:left">F-002</td>
+</tr>
+<tr>
+<td style="text-align:left">Реализация задачи/проекта предусматривает схему отката решений</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Схема отката или варианты скрытия функционала в спецификации не зафиксированы.</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Требование может быть протестировано</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Раздел тестирования не заполнен и содержит заглушку.</td>
+<td style="text-align:left">F-037</td>
+</tr>
+<tr>
+<td style="text-align:left">Требование предусматривает модель данных или поток, содержит описание</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Часть требований к данным и связи операций не детализированы.</td>
+<td style="text-align:left">F-005, F-016</td>
+</tr>
+<tr>
+<td style="text-align:left">Требование не имеет противоречий или явных показателей операционных рисков</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Обнаружены критические противоречия в логике пушей, месяцев и REST API.</td>
+<td style="text-align:left">F-001, F-011, F-019, F-020</td>
+</tr>
+<tr>
+<td style="text-align:left">Требование содержит архитектуру и согласовано с архитекторами</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Нарушены архитектурные принципы REST, таблица согласующих пуста.</td>
+<td style="text-align:left">F-021, F-024, F-041</td>
+</tr>
+<tr>
+<td style="text-align:left">Все изменения, влияющие на иные продукты/ системы в требовании, согласованы с ответственными лицами</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Блок согласующих полностью пустой, согласования не зафиксированы.</td>
+<td style="text-align:left">F-041</td>
+</tr>
+<tr>
+<td style="text-align:left">Структура требований не несёт изменений и рисков информационной безопасности</td>
+<td style="text-align:left"><strong>Недостаточно данных</strong></td>
+<td style="text-align:left">Раздел информационной безопасности и оценки рисков в спецификации отсутствует.</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">В требовании присутствует схема полного бизнес- процесса и часть реализуемой доработки</td>
+<td style="text-align:left"><strong>Да</strong></td>
+<td style="text-align:left">Текстовое описание BPMN-схемы присутствует в разделе требований к изменениям.</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">Требование носит интеграционный характер и имеет четкую постановку реализации интеграционного взаимодействия</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Использование метода GET для операции сохранения настроек грубо нарушает стандарты интеграции.</td>
+<td style="text-align:left">F-021, F-024</td>
+</tr>
+<tr>
+<td style="text-align:left">Поддерживается версионность документа / зафиксирована</td>
+<td style="text-align:left"><strong>Нет</strong></td>
+<td style="text-align:left">Версия и дата документа в источнике не заполнены.</td>
+<td style="text-align:left">F-039</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Сводка</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Показатель</th>
+<th style="text-align:left">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Требований выделено</td>
+<td style="text-align:left">64</td>
+</tr>
+<tr>
+<td style="text-align:left">Требований с нарушениями</td>
+<td style="text-align:left">37 из 64</td>
+</tr>
+<tr>
+<td style="text-align:left">Замечаний всего</td>
+<td style="text-align:left">41 (к отдельным требованиям: 33, к набору: 8)</td>
+</tr>
+<tr>
+<td style="text-align:left">🔴 Критичных</td>
+<td style="text-align:left">5</td>
+</tr>
+<tr>
+<td style="text-align:left">🟠 Существенных</td>
+<td style="text-align:left">24</td>
+</tr>
+<tr>
+<td style="text-align:left">🟡 Незначительных</td>
+<td style="text-align:left">12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Нарушения по критериям:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Критерий</th>
+<th style="text-align:right">Замечаний</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Однозначность</td>
+<td style="text-align:right">13</td>
+</tr>
+<tr>
+<td style="text-align:left">Единичность (атомарность)</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td style="text-align:left">Корректность</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td style="text-align:left">Полнота требования</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td style="text-align:left">Уместность (без лишних проектных решений)</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td style="text-align:left">Полнота набора</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td style="text-align:left">Подтверждаемость набора</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td style="text-align:left">Трассируемость</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:left">Непротиворечивость набора</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:left">Модифицируемость</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:left">Выполнимость набора</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<h3>Критичные дефекты</h3>
+<ol>
+<li><strong>F-011. Противоречие ограничения push-уведомлений при изменении порога</strong> (Корректность; R-16, R-14). <em>Часть A. Новый функционал › Требования к изменениям › Функциональные требования, стр. 2, строка 47.</em></li>
+<li><strong>F-019. Противоречие критерия приемки с правилом определения месяца расходов</strong> (Корректность; R-25, R-09). <em>Часть A. Новый функционал › Критерии приемки, строка таблицы 2, стр. 2, строки 76–77.</em></li>
+<li><strong>F-021. Нарушение архитектурных принципов REST при сохранении данных через GET</strong> (Уместность (без лишних проектных решений); R-28, R-27, R-33). <em>Часть B. REST API › Общие параметры, строка таблицы 2, стр. 3, строка 123.</em></li>
+<li><strong>F-024. Использование метода GET для операции сохранения настроек</strong> (Уместность (без лишних проектных решений); R-38, R-28). <em>Часть B. REST API › Логика работы метода, стр. 4, строка 149.</em></li>
+<li><strong>F-038. Критериями приёмки не покрыто 12 из 18 требований</strong> (Подтверждаемость набора; R-01, R-03, R-04, R-05, R-08, R-11, R-15, R-16, R-20, R-21, R-22, R-23). <em>Часть A. Новый функционал › Критерии приемки, строка таблицы 1, стр. 2, строка 75.</em></li>
+</ol>
+<h2>6. Итог</h2>
+<p><strong>Нельзя начинать разработку и тестирование до исправления критичных дефектов.</strong></p>
+<p>Разработка и тестирование не могут быть начаты из-за наличия критических дефектов, включая прямые противоречия в бизнес-логике расчета расходов и push-уведомлений (F-011, F-019) и грубые нарушения REST-архитектуры при сохранении данных через GET (F-021, F-024). Кроме того, документ страдает от отсутствия критериев приемки для большинства требований (F-038) и неописанных интерфейсов взаимодействия с процессингом и push-сервисом (F-034). Множество существенных неопределенностей в обработке возвратов, статус-кодах API и правилах валидации (F-002, F-005, F-031, F-033) сделают корректную реализацию и верификацию невозможными.</p>
+<p><em>Правило вердикта:</em> Критичных дефектов: 5, существенных: 24. Правило агента: если есть хотя бы один критичный дефект (противоречие, непроверяемое ключевое требование, отсутствующий обязательный интерфейс или данные, дефект безопасности) — начинать разработку и тестирование нельзя; если критичных нет, но есть существенные — можно с оговорками; иначе — можно.</p>
+<h3>Что исправить в первую очередь</h3>
+<ol>
+<li>Устранить критические противоречия в правилах расчета месячных расходов, лимитов push-уведомлений и исправить использование GET-метода для операций сохранения настроек (F-011, F-019, F-021, F-024).</li>
+<li>Дополнить спецификацию критериями приёмки для всех непокрытых требований и детально описать протоколы и форматы интеграционных интерфейсов с процессингом и сервисом push (F-038, F-034).</li>
+<li>Уточнить бизнес-логику учета операций возврата, определения статусов проведенных покупок и механизма защиты от повторной доставки событий (F-005, F-006, F-017, F-007, F-008).</li>
+<li>Привести в соответствие с REST API коды ответа и форматы ошибок для сценариев бизнес-ошибок, чужих карт и некорректных статус-кодов (F-028, F-031, F-033).</li>
+<li>Описать тексты и условия отображения сообщений об ошибках ввода для поля «Порог, ₸» (F-002).</li>
+<li>Заполнить обязательные разделы документа (тестирование, блок согласующих, чек-лист ревью), настроить версионирование и внедрить сквозную идентификацию требований (F-035, F-037, F-041, F-040, F-039).</li>
+</ol>
+<h3>Вопросы к автору документа</h3>
+<ol>
+<li>Сбрасывается ли ограничение «максимум один push за календарный месяц» при изменении порога пользователем?</li>
+<li>Почему покупка от 31 января увеличивает февральский счётчик, если правило Ф-2.1 определяет месяц по дате совершения покупки?</li>
+<li>Почему для метода изменения и сохранения настроек используется HTTP-метод GET вместо POST/PUT в соответствии с REST-семантикой?</li>
+<li>Кто и когда дополнит критерии приёмки для 12 непокрытых требований?</li>
+<li>Каким протоколом и в каком формате карточный процессинг передает событие проведенной покупки?</li>
+<li>По какому идентификатору система распознает повторную доставку события и как именно блокирует повторный пересчет?</li>
+<li>Почему бизнес-ошибка проверки суммы возвращается со статусом 200 OK, а не 400 Bad Request?</li>
+<li>Какой именно HTTP статус-код должен возвращаться для чужой карты — 403 или 404?</li>
+<li>Какая текущая версия документа присвоена данному комплекту требований и кто является ответственным за заполнение блока согласующих?</li>
+</ol>
+<h2>7. Приложение. Методика проверки</h2>
+<p>Агент проверяет документ статически: разбирает формулировки, не запуская программу. Конвейер:
+загрузка и разбор структуры → нарезка на атомарные требования с проверкой цитат → лексическая проверка
+расплывчатых формулировок → проверка каждого требования по критериям → проверка набора (противоречия,
+полнота, покрытие критериями приёмки, чек-лист) → независимая перепроверка каждого замечания (отсев ложных
+и дублей) → сводка и вердикт по формальному правилу. Каждая цитата программно ищется в тексте документа;
+неподтверждённые цитаты помечены ⚠️.</p>
+<p><strong>Критерии отдельного требования:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Критерий</th>
+<th style="text-align:left">Источник</th>
+<th style="text-align:left">Что проверяется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Необходимость</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5</td>
+<td style="text-align:left">Требование описывает существенную возможность, характеристику или ограничение: если его убрать, система не будет отвечать потребностям заинтересованных лиц. Оно не дублирует другое требование и не устарело.</td>
+</tr>
+<tr>
+<td style="text-align:left">Уместность (без лишних проектных решений)</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5</td>
+<td style="text-align:left">Требование сформулировано на подходящем уровне абстракции: говорит, ЧТО нужно, а не КАК реализовать, если способ реализации не является обязательным ограничением. Требование расположено в разделе, к которому относится по смыслу.</td>
+</tr>
+<tr>
+<td style="text-align:left">Однозначность</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5, 5.2.7; IEEE Std 830-1998, 4.3.2</td>
+<td style="text-align:left">Требование допускает только одно толкование. Термины определены или общеприняты, нет расплывчатых слов, неопределённых местоимений, неясных единиц, часовых поясов, границ диапазонов и субъекта действия.</td>
+</tr>
+<tr>
+<td style="text-align:left">Полнота требования</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5; IEEE Std 830-1998, 4.3.3</td>
+<td style="text-align:left">Требование содержит всё необходимое, чтобы его реализовать и проверить без догадок: условия срабатывания, входные данные, ожидаемый результат, граничные и альтернативные случаи, реакцию на ошибки.</td>
+</tr>
+<tr>
+<td style="text-align:left">Единичность (атомарность)</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5</td>
+<td style="text-align:left">Требование описывает одну возможность или одно ограничение. Несколько независимых правил в одном пункте мешают трассировке, приоритизации и проверке.</td>
+</tr>
+<tr>
+<td style="text-align:left">Выполнимость</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5</td>
+<td style="text-align:left">Требование можно реализовать в рамках известных ограничений системы, технологий, внешних зависимостей и сроков с приемлемым риском.</td>
+</tr>
+<tr>
+<td style="text-align:left">Проверяемость</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5; IEEE Std 830-1998, 4.3.6</td>
+<td style="text-align:left">Существует конечный и экономически оправданный способ (тест, анализ, инспекция, демонстрация) доказать, что система выполняет требование. Ожидаемый результат измерим и наблюдаем.</td>
+</tr>
+<tr>
+<td style="text-align:left">Корректность</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5; IEEE Std 830-1998, 4.3.1</td>
+<td style="text-align:left">Требование точно отражает потребность, из которой выведено, и не содержит фактических, логических или арифметических ошибок, а также внутренних противоречий.</td>
+</tr>
+<tr>
+<td style="text-align:left">Соответствие шаблону и стандартам</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.5</td>
+<td style="text-align:left">Требование оформлено по принятому шаблону и правилам языка требований: имеет идентификатор, записано в утвердительной форме с ясным субъектом и действием, использует принятую терминологию.</td>
+</tr>
+<tr>
+<td style="text-align:left">Трассируемость</td>
+<td style="text-align:left">IEEE Std 830-1998, 4.3.8</td>
+<td style="text-align:left">Понятно, откуда требование взялось (цель, бизнес-требование, родительский документ), и на него можно сослаться в дальнейших артефактах (дизайн, тесты) по устойчивому идентификатору.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Критерии набора требований:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Критерий</th>
+<th style="text-align:left">Источник</th>
+<th style="text-align:left">Что проверяется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Полнота набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6; IEEE Std 830-1998, 4.3.3</td>
+<td style="text-align:left">Набор описывает всё, что нужно для реализации и приёмки: все функции, внешние интерфейсы, данные, нефункциональные характеристики, реакции на все классы входов (в том числе ошибочные), без заглушек и незаполненных разделов.</td>
+</tr>
+<tr>
+<td style="text-align:left">Непротиворечивость набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6; IEEE Std 830-1998, 4.3.4</td>
+<td style="text-align:left">Требования не противоречат друг другу, критериям приёмки, примерам, диаграммам и дочерним документам; одно понятие везде называется одинаково и имеет одни и те же свойства (типы, единицы, коды ответов).</td>
+</tr>
+<tr>
+<td style="text-align:left">Выполнимость набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6</td>
+<td style="text-align:left">Весь набор можно реализовать совместно в рамках ограничений проекта; затронутые системы и ответственные определены, изменения согласованы.</td>
+</tr>
+<tr>
+<td style="text-align:left">Понятность набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6</td>
+<td style="text-align:left">Из набора ясно, что ожидается от системы и как требования связаны между собой: есть глоссарий или единая терминология, структура документа логична.</td>
+</tr>
+<tr>
+<td style="text-align:left">Подтверждаемость набора</td>
+<td style="text-align:left">ISO/IEC/IEEE 29148:2018, 5.2.6</td>
+<td style="text-align:left">Можно доказать, что набор требований удовлетворяет потребностям заинтересованных лиц: есть измеримые цели, критерии приёмки, покрывающие требования, и проведено ревью.</td>
+</tr>
+<tr>
+<td style="text-align:left">Ранжирование по важности и стабильности</td>
+<td style="text-align:left">IEEE Std 830-1998, 4.3.5</td>
+<td style="text-align:left">У требований указаны приоритет (обязательно / желательно / опционально) и/или ожидаемая стабильность, чтобы распределять ресурсы и планировать проверку.</td>
+</tr>
+<tr>
+<td style="text-align:left">Модифицируемость</td>
+<td style="text-align:left">IEEE Std 830-1998, 4.3.7</td>
+<td style="text-align:left">Структура документа позволяет вносить изменения легко и согласованно: есть версионирование, оглавление и перекрёстные ссылки, нет избыточного дублирования одних и тех же правил в разных местах.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Серьёзность замечаний:</strong></p>
+<ul>
+<li>🔴 <strong>Критично.</strong> Блокирует разработку или тестирование: противоречие между требованиями или с критериями приёмки; ключевое требование нельзя проверить; отсутствует обязательная функция, интерфейс или данные, без которых нельзя реализовать описанное поведение; дефект безопасности.</li>
+<li>🟠 <strong>Существенно.</strong> Высокий риск неверной или различной реализации: двусмысленность в существенном поведении, неописанные граничные и альтернативные сценарии, неполные условия проверки, незаполненные обязательные разделы. Нужно исправить до начала разработки затронутой части.</li>
+<li>🟡 <strong>Незначительно.</strong> Не меняет поведение системы: оформление, составная формулировка, дублирование, терминологические расхождения, которые не ведут к разной трактовке.</li>
+</ul>
+<p><strong>Самоконтроль: замечания, снятые при перепроверке</strong> (10). Независимая перепроверка
+отклонила эти замечания как неподтверждённые текстом или объединила их с другими (дубли). Они не входят
+в подсчёты и вердикт.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Замечание</th>
+<th style="text-align:left">Критерий</th>
+<th style="text-align:left">Решение</th>
+<th style="text-align:left">Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Объединение двух независимых архитектурных цепочек в одном пункте (R-02)</td>
+<td style="text-align:left">Единичность (атомарность)</td>
+<td style="text-align:left">снято</td>
+<td style="text-align:left">Описание двух связанных потоков архитектуры в одном пункте является стандартным для обзора и не мешает реализации.</td>
+</tr>
+<tr>
+<td style="text-align:left">Пункты BPMN-процесса объединены в одну неатомарную цепочку (R-06)</td>
+<td style="text-align:left">Единичность (атомарность)</td>
+<td style="text-align:left">снято</td>
+<td style="text-align:left">Перечисление шагов процесса в одной строке является стандартным описанием последовательности на схеме и не является дефектом.</td>
+</tr>
+<tr>
+<td style="text-align:left">Использование метода GET для сохранения данных нарушает стандарты REST (R-33, R-28)</td>
+<td style="text-align:left">Уместность (без лишних проектных решений)</td>
+<td style="text-align:left">объединено с F-021</td>
+<td style="text-align:left">Дублирует замечание F-021 по поводу использования метода GET для сохранения данных.</td>
+</tr>
+<tr>
+<td style="text-align:left">Противоречие между методом GET и операцией сохранения (R-28)</td>
+<td style="text-align:left">Однозначность</td>
+<td style="text-align:left">объединено с F-021</td>
+<td style="text-align:left">Дублирует замечание F-021 по поводу использования метода GET для сохранения данных.</td>
+</tr>
+<tr>
+<td style="text-align:left">Противоречие между правилом определения месяца и критерием приемки (R-25)</td>
+<td style="text-align:left">Однозначность</td>
+<td style="text-align:left">объединено с F-019</td>
+<td style="text-align:left">Дублирует замечание F-019 о противоречии критерия приёмки правилу определения месяца.</td>
+</tr>
+<tr>
+<td style="text-align:left">Неоднозначность формулировки сохранения итога при повторной доставке (R-23)</td>
+<td style="text-align:left">Однозначность</td>
+<td style="text-align:left">объединено с F-017</td>
+<td style="text-align:left">Дублирует замечание F-017 об отсутствии ясности при повторной доставке события.</td>
+</tr>
+<tr>
+<td style="text-align:left">Наличие Content-Type для GET-запроса без тела (R-47)</td>
+<td style="text-align:left">Однозначность</td>
+<td style="text-align:left">объединено с F-027</td>
+<td style="text-align:left">Дублирует замечание F-027 о наличии Content-Type для GET-запроса.</td>
+</tr>
+<tr>
+<td style="text-align:left">Противоречие примера ошибки с HTTP-статусом 200 (R-56)</td>
+<td style="text-align:left">Однозначность</td>
+<td style="text-align:left">объединено с F-031</td>
+<td style="text-align:left">Дублирует замечание F-031 о возврате бизнес-ошибки со статусом HTTP 200.</td>
+</tr>
+<tr>
+<td style="text-align:left">Отсутствуют приоритеты и стабильность требований (R-07, R-08, R-09, R-10)</td>
+<td style="text-align:left">Ранжирование по важности и стабильности</td>
+<td style="text-align:left">снято</td>
+<td style="text-align:left">Отсутствие приоритетов в учебном кейсе является стилистическим замечанием по стандарту без влияния на разработку.</td>
+</tr>
+<tr>
+<td style="text-align:left">Отсутствует глоссарий и единая терминология (R-07, R-10, R-12, R-21)</td>
+<td style="text-align:left">Понятность набора</td>
+<td style="text-align:left">снято</td>
+<td style="text-align:left">Требование наличия глоссария является общим пожеланием к структуре документа и не блокирует разработку.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>
